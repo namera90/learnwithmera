@@ -59,7 +59,7 @@ window.I18N = {
     "class.starts": "Starts in",
     "class.d": "days", "class.h": "hours", "class.m": "min", "class.s": "sec",
     "class.time": "Malaysia time",
-    "class.link": "Online. The class link is emailed the week before.",
+    "class.link": "Seats are limited and registration closes once the class is full. The class link is emailed the week before.",
 
     "repack.eyebrow": "Excel Repack",
     "repack.title": "The whole class. On your schedule.",
@@ -170,7 +170,7 @@ window.I18N = {
     "class.starts": "Bermula dalam",
     "class.d": "hari", "class.h": "jam", "class.m": "minit", "class.s": "saat",
     "class.time": "waktu Malaysia",
-    "class.link": "Online. Link kelas diemel seminggu sebelum kelas.",
+    "class.link": "Tempat terhad dan pendaftaran ditutup sebaik kelas penuh. Link kelas akan diemel seminggu sebelum kelas.",
 
     "repack.eyebrow": "Excel Repack",
     "repack.title": "Seluruh kelas. Ikut masa anda.",
