@@ -2,9 +2,9 @@
    Change any sentence here; keep the key names on the left as they are. */
 window.I18N = {
   en: {
-    "voices.eyebrow": "From the class chat",
-    "voices.title": "In their words.",
-    "voices.sub": "Typed live in the Google Meet chat, or sent to Amera after class. Copied exactly, typos and all.",
+    "voices.eyebrow": "Feedback",
+    "voices.title": "What participants say.",
+    "voices.sub": "Real messages from past Excel and Power BI classes, straight from the class chat and DMs.",
     "voices.after": "After class", "voices.dm": "Sent as a message", "voices.rec": "Recording",
     "voices.orig": "See the original", "voices.origAlt": "Original message", "voices.origCap": "The original message, as it was sent.",
     "voices.note": "First names only. Shared with care from Amera's live classes on Google Meet.",
@@ -113,9 +113,9 @@ window.I18N = {
   },
 
   ms: {
-    "voices.eyebrow": "Dari chat kelas",
-    "voices.title": "Kata mereka.",
-    "voices.sub": "Ditaip terus dalam chat Google Meet, atau dihantar kepada Amera selepas kelas. Disalin tepat, typo sekali.",
+    "voices.eyebrow": "Maklum balas",
+    "voices.title": "Kata peserta.",
+    "voices.sub": "Mesej sebenar daripada peserta kelas Excel dan Power BI, terus dari chat kelas dan DM.",
     "voices.after": "Selepas kelas", "voices.dm": "Dihantar sebagai mesej", "voices.rec": "Rakaman",
     "voices.orig": "Lihat yang asal", "voices.origAlt": "Mesej asal", "voices.origCap": "Mesej asal, seperti yang dihantar.",
     "voices.note": "Nama pertama sahaja. Dikongsi dengan cermat dari kelas live Amera di Google Meet.",
