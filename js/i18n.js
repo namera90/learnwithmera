@@ -91,7 +91,7 @@ window.I18N = {
     "work.learn": "Learn to build this",
     "work.prev": "Previous", "work.next": "Next", "work.pause": "Pause", "work.play": "Play",
 
-    "about.eyebrow": "Your instructor",
+    "about.eyebrow": "Who's teaching",
     "about.title": "Hi, I'm Amera.",
     "about.p1": "By day I'm a full-time academician teaching Mobile App and Unity Game Development. Part-time, I teach Excel and Power BI to people who want to turn raw data into clear answers, and into dashboards they are proud to share.",
     "about.quote": "Pretty isn't always useful. So make it both.",
@@ -202,7 +202,7 @@ window.I18N = {
     "work.learn": "Belajar bina ini",
     "work.prev": "Sebelum", "work.next": "Seterusnya", "work.pause": "Jeda", "work.play": "Main",
 
-    "about.eyebrow": "Pengajar anda",
+    "about.eyebrow": "Siapa yang mengajar",
     "about.title": "Hai, saya Amera.",
     "about.p1": "Kerja sepenuh masa saya ialah ahli akademik yang mengajar Pembangunan Aplikasi Mudah Alih dan Unity Game Development. Secara separuh masa, saya mengajar Excel dan Power BI kepada sesiapa yang mahu ubah data mentah jadi jawapan yang jelas, dan dashboard yang bangga untuk dikongsi.",
     "about.quote": "So make it cantik + berguna, okeh!",
