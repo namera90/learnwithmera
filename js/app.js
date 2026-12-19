@@ -52,7 +52,7 @@
   if (REPACK.open === false) { buy.removeAttribute("href"); buy.style.opacity = ".4"; buy.setAttribute("data-i18n", "repack.closed"); } else buy.href = safeUrl(REPACK.order);
   if (SITE.email) { ["#tMail", "#footMail"].forEach(function (s) { var n = $(s); if (n) { n.href = "mailto:" + SITE.email; n.removeAttribute("target"); } }); }
   else if (SITE.threads) { var tm = $("#tMail"); if (tm) tm.href = safeUrl(SITE.threads); }
-  if (SITE.threads) { ["#threadsLink", "#footThreads"].forEach(function (s) { $(s).href = safeUrl(SITE.threads); }); }
+  if (SITE.threads) { ["#threadsLink", "#footThreads"].forEach(function (s) { var n = $(s); if (n) n.href = safeUrl(SITE.threads); }); }
   $("#tWorkN").textContent = String(PROJECTS.length);
   $("#yr").textContent = new Date().getFullYear();
   (function () { if (!SITE.photo) return; var img = new Image(); img.alt = ""; img.onload = function () { var a = $("#avatar"); a.textContent = ""; a.appendChild(img); }; img.src = SITE.photo; })();
