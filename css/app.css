@@ -604,3 +604,32 @@ img.book{padding:0;height:auto;aspect-ratio:auto;border-radius:4px;object-fit:co
   .v-cards::-webkit-scrollbar{display:none}
   .v-card{flex:0 0 84%;margin:0;scroll-snap-align:center;padding:26px 24px 20px}
 }
+
+/* ---------- BIG PRICE (rolling digits, gradient, glow) ---------- */
+.px{position:relative;display:inline-flex;align-items:flex-start;isolation:isolate}
+.px-vis{display:inline-flex;align-items:flex-start;position:relative}
+.px::before{content:"";position:absolute;z-index:-1;left:50%;top:55%;width:150%;height:150%;transform:translate(-50%,-50%) scale(.6);border-radius:50%;background:radial-gradient(closest-side,rgba(33,163,102,.32),rgba(242,200,17,.2) 55%,transparent 80%);filter:blur(18px);opacity:0;transition:opacity 1.2s var(--out) .5s,transform 1.4s var(--spring) .5s;pointer-events:none}
+.px.on::before{opacity:1;transform:translate(-50%,-50%) scale(1);animation:pxGlow 4.5s ease-in-out 2s infinite}
+.px-cur{font-size:.27em;font-weight:700;letter-spacing:0;margin:.36em .1em 0 0;color:var(--ink);opacity:0;transform:translateY(.4em);transition:opacity .6s var(--out),transform .8s var(--spring)}
+.px.on .px-cur{opacity:1;transform:none}
+.px-num{display:inline-flex;font-variant-numeric:tabular-nums;transform-origin:50% 80%}
+.px.on .px-num{animation:pxPop .9s var(--spring) .75s both}
+.px-d{position:relative;display:inline-block;height:1.08em;line-height:1.08em;overflow:hidden}
+.px-w{visibility:hidden}
+.px-s{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;text-align:center;transform:translateY(0);transition:transform 1.25s cubic-bezier(.2,.9,.25,1.12)}
+.px.on .px-s{transform:translateY(calc(-1.08em * var(--d)))}
+.px-s i{font-style:normal;display:block;height:1.08em;line-height:1.08em;background:linear-gradient(100deg,#107C41 0%,#21A366 22%,#8bd35a 45%,#F2C811 62%,#21A366 82%,#107C41 100%);background-size:2.6em 100%;background-repeat:repeat-x;background-position:var(--o) 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.px.on .px-s i{animation:pxShine 6s linear 1.6s infinite}
+:root[data-mode=dark] .px-s i{background-image:linear-gradient(115deg,#30d158 0%,#5ee08a 30%,#c8ec6a 55%,#F2C811 78%,#30d158 100%)}
+@keyframes pxPop{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes pxShine{to{background-position:calc(var(--o) - 2.6em) 0}}
+.px-num::after{content:"\2726";position:absolute;right:-.32em;top:-.06em;font-size:.2em;color:#F2C811;opacity:0;transform:scale(0) rotate(-30deg);text-shadow:0 0 12px rgba(242,200,17,.7)}
+.px.on .px-num::after{animation:pxSpark 3.2s ease-in-out 1.5s infinite}
+.px-num{position:relative}
+@keyframes pxSpark{0%,100%{opacity:0;transform:scale(0) rotate(-30deg)}15%{opacity:1;transform:scale(1.1) rotate(0)}35%{opacity:.9;transform:scale(.9) rotate(15deg)}55%{opacity:0;transform:scale(0) rotate(40deg)}}
+@keyframes pxGlow{0%,100%{opacity:.85}50%{opacity:.55}}
+/* sizes */
+.bb-price.px{font-size:clamp(104px,15vw,176px);letter-spacing:-.055em;line-height:1;margin-bottom:4px}
+.cls-price.px{font-size:clamp(56px,6vw,72px);letter-spacing:-.05em;line-height:1}
+.t-price-xl.px{font-size:clamp(64px,7vw,84px);line-height:1}
+@media (prefers-reduced-motion:reduce){.px-cur,.px::before{opacity:1}.px-s{transform:translateY(calc(-1.08em * var(--d)))}}

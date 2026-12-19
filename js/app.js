@@ -48,6 +48,7 @@
   /* ---------------- bindings ---------------- */
   var bind = { "repack.price": REPACK.price, "site.email": SITE.email };
   $$("[data-bind]").forEach(function (n) { var v = bind[n.getAttribute("data-bind")]; if (v) n.textContent = v; });
+  $$(".bb-price, .t-price-xl").forEach(priceFx);
   var buy = $("#repackBuy");
   if (REPACK.open === false) { buy.removeAttribute("href"); buy.style.opacity = ".4"; buy.setAttribute("data-i18n", "repack.closed"); } else buy.href = safeUrl(REPACK.order);
   if (SITE.email) { ["#tMail", "#footMail"].forEach(function (s) { var n = $(s); if (n) { n.href = "mailto:" + SITE.email; n.removeAttribute("target"); } }); }
@@ -120,7 +121,29 @@
         el("p", { class: "inc-h", style: null, text: t("class.learn") }), el("ol", { class: "topics" }, topics),
         el("p", { class: "inc-h", text: t("class.get") }), el("ul", { class: "chips" }, gets)])]));
     });
+    $$(".cls-price", box).forEach(priceFx);
     tick();
+  }
+  /* big rolling price: "RM30" -> RM + rolling digits, gradient + glow */
+  var pxObs = null;
+  function priceFx(n) {
+    if (!n || n.classList.contains("px")) return;
+    var m = /^\s*(RM)\s*([0-9]+)\s*$/i.exec(n.textContent || ""); if (!m) return;
+    var label = m[1] + m[2];
+    n.textContent = ""; n.classList.add("px");
+    n.appendChild(el("span", { class: "vh", text: label }));
+    var vis = el("span", { class: "px-vis", "aria-hidden": "true" }, [el("span", { class: "px-cur", text: m[1] })]);
+    var num = el("span", { class: "px-num" });
+    m[2].split("").forEach(function (d, i) {
+      var strip = el("span", { class: "px-s" });
+      for (var k = 0; k <= 9; k++) strip.appendChild(el("i", { text: String(k) }));
+      strip.style.setProperty("--d", d); strip.style.setProperty("--o", (-0.58 * i) + "em"); strip.style.transitionDelay = (0.12 * i) + "s";
+      num.appendChild(el("span", { class: "px-d" }, [el("span", { class: "px-w", text: d }), strip]));
+    });
+    vis.appendChild(num); n.appendChild(vis);
+    if (!("IntersectionObserver" in window)) { n.classList.add("on"); return; }
+    if (!pxObs) pxObs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); pxObs.unobserve(e.target); } }); }, { threshold: .6 });
+    pxObs.observe(n);
   }
   function tick() {
     var now = Date.now();
