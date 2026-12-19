@@ -49,7 +49,7 @@ window.I18N = {
 
     "class.eyebrow": "Live class",
     "class.title": "Learn it live.",
-    "class.sub": "A small online class where you build along with Amera, with time for your questions. Can't make it? The recording is included.",
+    "class.sub": "Live on Google Meet. Follow along step by step and ask questions as you go. You'll get the recording too.",
     "class.learn": "What you'll learn",
     "class.get": "Included",
     "class.register": "Register",
@@ -160,7 +160,7 @@ window.I18N = {
 
     "class.eyebrow": "Kelas live",
     "class.title": "Belajar secara live.",
-    "class.sub": "Kelas online yang kecil, anda buat sekali dengan Amera dan sempat tanya soalan. Tak dapat hadir? Rakaman disertakan.",
+    "class.sub": "Live di Google Meet. Ikut langkah demi langkah dan tanya soalan terus dalam kelas. Rakaman kelas pun disediakan.",
     "class.learn": "Apa yang anda belajar",
     "class.get": "Termasuk",
     "class.register": "Daftar",
