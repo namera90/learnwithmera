@@ -97,7 +97,7 @@
     var first = list[0], fd = new Date(at(first, "start") + MY);
     $("#tClassTitle").textContent = pick(first.title);
     $("#tClassWhen").textContent = DAY[lang][fd.getUTCDay()] + ", " + fd.getUTCDate() + " " + MON[lang][fd.getUTCMonth()] + " · " + hm(first.start) + " – " + hm(first.end);
-    $("#tClassPrice").textContent = first.price;
+    var tcp = $("#tClassPrice"); tcp.classList.remove("px", "on"); tcp.textContent = first.price; priceFx(tcp);
     if (first.status !== "full") { var tb = countBoxes(""); while (tb.firstChild) tc.appendChild(tb.firstChild); counters.push({ n: tc, at: at(first, "start") }); }
 
     list.forEach(function (c) {
