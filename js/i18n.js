@@ -45,7 +45,7 @@ window.I18N = {
     "b.see": "See them",
     "b.rec": "Every class comes with the full recording.",
     "b.team": "Private workshops for your team.",
-    "b.email": "Email Amera",
+    "b.email": "Message on Threads",
 
     "class.eyebrow": "Live class",
     "class.title": "Learn it live.",
@@ -156,7 +156,7 @@ window.I18N = {
     "b.see": "Lihat",
     "b.rec": "Setiap kelas ada rakaman penuh.",
     "b.team": "Bengkel khas untuk pasukan anda.",
-    "b.email": "Emel Amera",
+    "b.email": "Mesej di Threads",
 
     "class.eyebrow": "Kelas live",
     "class.title": "Belajar secara live.",

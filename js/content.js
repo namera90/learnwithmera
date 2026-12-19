@@ -13,7 +13,7 @@
 window.SITE = {
   brand: "Learn with Mera",
   owner: "Amera",
-  email: "nurulamera.nazmi@xmu.edu.my",
+  email: "", // leave empty to hide email everywhere
   threads: "https://www.threads.com/@ameraxnazmi",
   threadsHandle: "@ameraxnazmi",
   // your photo for the About section: put it in media/ and write its name here, e.g. "media/amera.jpg"
