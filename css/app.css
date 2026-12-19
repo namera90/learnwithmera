@@ -634,3 +634,5 @@ img.book{padding:0;height:auto;aspect-ratio:auto;border-radius:4px;object-fit:co
 .t-price.px{font-size:clamp(60px,7vw,80px);letter-spacing:-.05em;line-height:1}
 .t-price-xl.px{font-size:clamp(64px,7vw,84px);line-height:1}
 @media (prefers-reduced-motion:reduce){.px-cur,.px::before{opacity:1}.px-s{transform:translateY(calc(-1.08em * var(--d)))}}
+/* FREE as a big bold word, no glow */
+.t-free .t-badge{background:none;padding:0;border-radius:0;color:var(--ink);font-family:var(--disp);font-size:clamp(52px,6vw,72px);font-weight:800;letter-spacing:-.045em;line-height:.95;margin:0 0 10px}
