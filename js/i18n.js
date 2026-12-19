@@ -2,6 +2,18 @@
    Change any sentence here; keep the key names on the left as they are. */
 window.I18N = {
   en: {
+    "voices.eyebrow": "From the class chat",
+    "voices.title": "In their words.",
+    "voices.sub": "Typed live in the Google Meet chat, or sent to Amera after class. Copied exactly, typos and all.",
+    "voices.after": "After class", "voices.dm": "Sent as a message", "voices.rec": "Recording",
+    "voices.orig": "See the original", "voices.origAlt": "Original message", "voices.origCap": "The original message, as it was sent.",
+    "voices.note": "First names only. Shared with care from Amera's live classes on Google Meet.",
+    "repack.proof": "Sent to Amera after watching the Excel recording.",
+    "room.title": "In the room.",
+    "room.sub": "A hands-on Power BI workshop with 120 students from UiTM's Faculty of Information Science.",
+    "room.c1": "Raw tables in, a finished report out. Everyone builds along.",
+    "room.stat": "students, all hands-on",
+    "room.q": "Amera, after the workshop",
     "how.eyebrow": "How you'll learn",
     "how.title": "From messy data to finished story.",
     "how.1t": "Clean the data.", "how.1d": "Fix dates, names and numbers that don't match, so Excel can finally read them.",
@@ -9,7 +21,7 @@ window.I18N = {
     "how.3t": "Tell the story.", "how.3d": "Turn the answer into a dashboard people understand at a glance.",
     "how.q": "Which outlet sells the most?",
     "how.cleaning": "Cleaning", "how.clean": "Clean", "how.total": "Total", "how.outlet": "Outlet", "how.sales": "Sum of Sales",
-    "nav.class": "Live class", "nav.repack": "Repack", "nav.free": "Free ebook", "nav.work": "Samples", "nav.about": "About",
+    "nav.class": "Live class", "nav.repack": "Repack", "nav.free": "Free ebook", "nav.work": "Samples", "nav.voices": "Feedback", "nav.about": "About",
     "nav.buy": "Buy", "nav.theme": "Light or dark", "nav.menu": "Menu",
 
     "hero.eyebrow": "Excel & Power BI classes",
@@ -101,6 +113,18 @@ window.I18N = {
   },
 
   ms: {
+    "voices.eyebrow": "Dari chat kelas",
+    "voices.title": "Kata mereka.",
+    "voices.sub": "Ditaip terus dalam chat Google Meet, atau dihantar kepada Amera selepas kelas. Disalin tepat, typo sekali.",
+    "voices.after": "Selepas kelas", "voices.dm": "Dihantar sebagai mesej", "voices.rec": "Rakaman",
+    "voices.orig": "Lihat yang asal", "voices.origAlt": "Mesej asal", "voices.origCap": "Mesej asal, seperti yang dihantar.",
+    "voices.note": "Nama pertama sahaja. Dikongsi dengan cermat dari kelas live Amera di Google Meet.",
+    "repack.proof": "Dihantar kepada Amera selepas menonton rakaman kelas Excel.",
+    "room.title": "Dalam kelas.",
+    "room.sub": "Workshop Power BI secara hands-on bersama 120 pelajar Fakulti Sains Maklumat, UiTM.",
+    "room.c1": "Masuk dengan data mentah, keluar dengan report siap. Semua buat sama-sama.",
+    "room.stat": "pelajar, semua hands-on",
+    "room.q": "Amera, selepas workshop",
     "how.eyebrow": "Cara anda belajar",
     "how.title": "Dari data bersepah ke cerita yang siap.",
     "how.1t": "Kemaskan data.", "how.1d": "Betulkan tarikh, nama dan nombor yang tak sepadan, supaya Excel boleh baca dengan betul.",
@@ -108,7 +132,7 @@ window.I18N = {
     "how.3t": "Ceritakan jawapannya.", "how.3d": "Jadikan jawapan itu dashboard yang orang faham sekali pandang.",
     "how.q": "Outlet mana paling laris?",
     "how.cleaning": "Sedang dikemas", "how.clean": "Kemas", "how.total": "Jumlah", "how.outlet": "Outlet", "how.sales": "Jumlah Jualan",
-    "nav.class": "Kelas live", "nav.repack": "Repack", "nav.free": "Ebook percuma", "nav.work": "Contoh", "nav.about": "Tentang",
+    "nav.class": "Kelas live", "nav.repack": "Repack", "nav.free": "Ebook percuma", "nav.work": "Contoh", "nav.voices": "Maklum balas", "nav.about": "Tentang",
     "nav.buy": "Beli", "nav.theme": "Cerah atau gelap", "nav.menu": "Menu",
 
     "hero.eyebrow": "Kelas Excel & Power BI",

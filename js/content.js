@@ -295,3 +295,41 @@ window.PROJECTS = [
     room: { bg: "#2A1B3D", ink: "#F4F0FA", accent: "#3FE0C5" },
   },
 ];
+
+/* ---------- What learners say ----------
+   Words are copied exactly as people typed them (typos and all). Only first names are shown.
+   "img" is the original screenshot, shown when a visitor taps "See the original". */
+window.VOICES = {
+  pull: { text: "…everything felt clear, practical and easy to execute.", who: "Power BI class · Aug 2026" },
+  cards: [
+    { text: "Ms. Amera is such a patient and clear teacher, guiding us slowly step by step, and this was really my first time getting to try Power BI properly. Thank you so much also for the recording and bahan-bahan provided, saya boleh practice lagi so I can understand better…", tag: "Power BI", when: "Aug 2026", via: "after", img: "media/voices/v-pbi-aug-1.webp" },
+    { text: "I joined your class yesterday..masyaAllah sgt2 bg value add for my job. Thank you so much. Cant wait for powerBI class", tag: "Excel", when: "Nov 2026", via: "dm", img: "media/voices/v-dm-excel-job.webp" },
+    { text: "i really enjoyed the power bi class! the trainer was very professional, eloquent and excellent at explaining each step in a way that was easy to understand and follow. the pace was just right - not too fast or too slow.", tag: "Power BI", when: "Aug 2026", via: "after", img: "media/voices/v-pbi-aug-2.webp" },
+    { text: "Hi dear thank you so much sangat mudah paham ur power bi class, walaupun i guna yang recorder version… Semoga segala ilu dihalalkan dan nak join next class dec nnt!", tag: "Power BI", when: "Nov 2026", via: "dm", rec: true, img: "media/voices/v-dm-pbi-rec.webp" },
+    { text: "Good experience! The pace was well-structured, and the teaching style was very engaging. I was able to follow along effortlessly and feel much more confident using Power BI now", tag: "Power BI", when: "Aug 2026", via: "after", img: "media/voices/v-pbi-aug-3.webp" },
+    { text: "Assalamualaikum sis, sy br abis tgk video kelas excel. Alhamdulillah. Senang faham dan bnyk ilmu baru sy dpt.", tag: "Excel", when: "Nov 2026", via: "dm", rec: true, img: "media/voices/v-dm-excel-rec.webp" }
+  ],
+  chat: [
+    [
+      ["Maslina", "Thank you. The training was very clear and easy to follow. I'll definitely use AI in Excel.", "Excel"],
+      ["Liyana", "best,.senang faham. sebelum ni training excel takde ajar mcm ni", "Excel"],
+      ["Fatihah", "best sangat, senang faham, pace sedang2", "Excel"],
+      ["Alvis", "bestt, terpegun part AI tu", "Excel"],
+      ["Siti", "Best2...boleh tambah ilmu baru...x pernah guna AI lagi untuk Excel...", "Excel"],
+      ["Mahalia", "jelas sng phm.", "Excel"],
+      ["Nina", "Best dan mudah faham", "Excel"],
+      ["Amirah", "banyak ilmu dapat", "Excel"]
+    ],
+    [
+      ["Siti", "Cant believe i dpt buat my first dashboard🥹", "Power BI"],
+      ["Hana", "thank you for the knowledge! well delivered", "Power BI"],
+      ["Abu", "Alhamdulillah. Terima kasih Amera ajar. This is my first time kenal Power BI. Allahummabareek", "Power BI"],
+      ["Najwa", "The class content was valuable and relevant", "Power BI"],
+      ["Aida", "thank youu , very easy to follow and understand 👍", "Power BI"],
+      ["Nasra", "tq for the extra AI sharing", "Power BI"],
+      ["Putri", "tapi once faham excel and join power BI class easy sangat nak faham power BI lagi easy sangat sangat", "Power BI"],
+      ["Nornasuha", "explain sgt details.. good job!", "Power BI"],
+      ["Muhammad", "Very informative", "Power BI"]
+    ]
+  ]
+};

@@ -329,11 +329,73 @@
     sheet.appendChild(z); requestAnimationFrame(function () { z.classList.add("show"); z.focus(); });
   }
 
+  /* ---------------- voices ---------------- */
+  var VO = window.VOICES || null, pullWords = [], pullBox = $("#vPull");
+  if (VO && pullBox) {
+    var pq = $("#vPullText");
+    var hl = el("span", { class: "hl" });
+    VO.pull.text.split(" ").forEach(function (w, i, a) {
+      var s = el("span", { class: "w", text: w }), host = i >= a.length - 6 ? hl : pq;
+      if (host === hl && !hl.parentNode) pq.appendChild(hl);
+      host.appendChild(s); if (i < a.length - 1) host.appendChild(document.createTextNode(" ")); pullWords.push(s);
+    });
+    $("#vPullWho").textContent = VO.pull.who;
+    var AVC = ["#107C41", "#C38A00", "#2E7D9A", "#8E5BB5", "#C2534A", "#3F8F5F", "#5A6BD1", "#B0663A"];
+    var cards = $("#vCards");
+    VO.cards.forEach(function (c, i) {
+      var tagCls = c.tag === "Excel" ? "xl" : "bi";
+      var meta = el("div", { class: "v-meta" }, [
+        el("span", { class: "v-tag " + tagCls, text: c.tag }),
+        c.rec ? el("span", { class: "v-tag", "data-i18n": "voices.rec", text: "Recording" }) : null,
+        el("span", {}, [c.when + " · ", el("span", { "data-i18n": c.via === "dm" ? "voices.dm" : "voices.after", text: c.via === "dm" ? "Sent as a message" : "After class" })]),
+        el("button", { type: "button", class: "v-orig", "data-img": c.img, "data-i18n": "voices.orig", text: "See the original" })
+      ]);
+      var card = el("figure", { class: "v-card" }, [el("q", { text: c.text }), meta]);
+      card.style.transitionDelay = ((i % 3) * 90) + "ms";
+      cards.appendChild(card); rev.observe(card);
+    });
+    var rail = $("#vRail");
+    VO.chat.forEach(function (row, r) {
+      var track = el("div", { class: "v-row" + (r % 2 ? " rev" : "") });
+      track.style.setProperty("--dur", (row.length * 9) + "s");
+      [0, 1].forEach(function (copy) {
+        row.forEach(function (m, j) {
+          var bubble = el("div", { class: "msg" }, [
+            el("span", { class: "av", text: m[0].charAt(0) }),
+            el("div", {}, [el("b", {}, [m[0] + " ", el("i", { text: "· " + m[2] })]), el("p", { text: m[1] })])
+          ]);
+          $(".av", bubble).style.background = AVC[(j + r * 3) % AVC.length];
+          if (copy) bubble.setAttribute("aria-hidden", "true");
+          track.appendChild(bubble);
+        });
+      });
+      rail.appendChild(track);
+    });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { rail.classList.toggle("paused", !e.isIntersecting); }); });
+    io.observe(rail);
+    var proof = $("#proof");
+    cards.addEventListener("click", function (e) {
+      var b = e.target.closest(".v-orig"); if (!b) return;
+      var im = $("#pfImg"); im.src = b.getAttribute("data-img"); im.alt = t("voices.origAlt") || "Original message";
+      $("#pfCap").textContent = t("voices.origCap") || "The original message, as it was sent.";
+      proof.showModal();
+    });
+    $("#pfClose").addEventListener("click", function () { proof.close(); });
+    proof.addEventListener("click", function (e) { if (e.target === proof) proof.close(); });
+  }
+  function drawVoices() {
+    if (!pullWords.length) return;
+    var r = pullBox.getBoundingClientRect();
+    var p = reduce ? 1 : clamp((innerHeight * .9 - r.top) / (innerHeight * .55), 0, 1);
+    var n = Math.round(p * pullWords.length);
+    pullWords.forEach(function (w, i) { w.classList.toggle("lit", i < n); });
+  }
+
   /* ---------------- scroll loop ---------------- */
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; nav.classList.toggle("line", scrollY > 10); drawHero(); drawStory(); });
+    requestAnimationFrame(function () { ticking = false; nav.classList.toggle("line", scrollY > 10); drawHero(); drawStory(); drawVoices(); });
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);

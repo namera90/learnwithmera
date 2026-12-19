@@ -44,6 +44,7 @@
       <a href="#repack" data-i18n="nav.repack">Repack</a>
       <a href="#free" data-i18n="nav.free">Free ebook</a>
       <a href="#work" data-i18n="nav.work">Samples</a>
+      <a href="#voices" data-i18n="nav.voices">Feedback</a>
       <a href="#about" data-i18n="nav.about">About</a>
     </nav>
     <div class="tools">
@@ -65,6 +66,7 @@
       <a href="#repack" data-i18n="nav.repack">Repack</a>
       <a href="#free" data-i18n="nav.free">Free ebook</a>
       <a href="#work" data-i18n="nav.work">Samples</a>
+      <a href="#voices" data-i18n="nav.voices">Feedback</a>
       <a href="#about" data-i18n="nav.about">About</a>
     </nav>
   </div>
@@ -217,6 +219,10 @@
       <a class="pill lg" id="repackBuy" href="https://forms.gle/GmWaPBbFVvvBYuSw7" target="_blank" rel="noopener noreferrer" data-i18n="repack.buy">Buy</a>
       <p class="fine" data-i18n="repack.note">You order and pay through a Google Form. Access arrives by email within 24 hours, so check spam too.</p>
     </div>
+    <figure class="rp-proof reveal">
+      <p class="bubble">Assalamualaikum sis, sy br abis tgk video kelas excel. Alhamdulillah. Senang faham dan bnyk ilmu baru sy dpt.</p>
+      <figcaption data-i18n="repack.proof">Sent to Amera after watching the Excel recording.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -256,6 +262,21 @@
   </div>
 </section>
 
+<!-- VOICES -->
+<section class="band gray" id="voices">
+  <div class="wrap">
+    <header class="sec-head center reveal">
+      <p class="eyebrow" data-i18n="voices.eyebrow">From the class chat</p>
+      <h2 class="sec-title" data-i18n="voices.title">In their words.</h2>
+      <p class="sec-sub" data-i18n="voices.sub">Typed live in the Google Meet chat, or sent to Amera after class. Copied exactly, typos and all.</p>
+    </header>
+    <figure class="v-pull" id="vPull"><blockquote id="vPullText"></blockquote><figcaption id="vPullWho"></figcaption></figure>
+    <div class="v-cards" id="vCards"></div>
+  </div>
+  <div class="v-rail" id="vRail" aria-label="Messages from the class chat"></div>
+  <p class="v-note wrap" data-i18n="voices.note">First names only. Shared with care from Amera's live classes on Google Meet.</p>
+</section>
+
 <!-- ABOUT -->
 <section class="band" id="about">
   <div class="wrap about reveal">
@@ -266,7 +287,28 @@
     <blockquote class="quote"><p lang="ms">“Cantik tak semestinya berguna.”</p><footer data-i18n="about.quote">Pretty isn't always useful. So make it both.</footer></blockquote>
     <a class="more" id="threadsLink" href="https://www.threads.com/@ameraxnazmi" target="_blank" rel="noopener noreferrer"><span data-i18n="about.threads">Follow on Threads</span> <span class="chev" aria-hidden="true">›</span></a>
   </div>
+  <div class="wrap room">
+    <header class="room-head reveal">
+      <h3 class="room-title" data-i18n="room.title">In the room.</h3>
+      <p class="room-sub" data-i18n="room.sub">A hands-on Power BI workshop with 120 students from UiTM's Faculty of Information Science.</p>
+    </header>
+    <div class="rm-grid">
+      <figure class="rm rm-a reveal"><img src="media/room/moment-800.webp" srcset="media/room/moment-800.webp 800w, media/room/moment.webp 1025w" sizes="(max-width:760px) 92vw, 560px" alt="Amera checking a student's work while the student smiles at her screen" width="1025" height="1060" loading="lazy"><figcaption><b>Power Query → DAX → story</b><span data-i18n="room.c1">Raw tables in, a finished report out. Everyone builds along.</span></figcaption></figure>
+      <figure class="rm rm-b reveal"><img src="media/room/present-800.webp" srcset="media/room/present-800.webp 800w, media/room/present.webp 1479w" sizes="(max-width:760px) 46vw, 560px" alt="Amera presenting a Power BI report on a projector screen" width="1479" height="660" loading="lazy"></figure>
+      <figure class="rm rm-c reveal"><img src="media/room/front-800.webp" srcset="media/room/front-800.webp 800w, media/room/front.webp 1209w" sizes="(max-width:760px) 46vw, 560px" alt="Students following along on laptops while Amera teaches from the front" width="1209" height="660" loading="lazy"></figure>
+      <figure class="rm rm-d reveal"><img src="media/room/wide-800.webp" srcset="media/room/wide-800.webp 800w, media/room/wide.webp 1209w" sizes="(max-width:760px) 92vw, 1120px" alt="The full workshop hall, every student on a laptop" width="1209" height="660" loading="lazy">
+        <div class="rm-stat"><b>120</b><span data-i18n="room.stat">students, all hands-on</span></div>
+        <blockquote class="rm-q"><p lang="ms">“Ada banyak Eureka moment.”</p><footer data-i18n="room.q">Amera, after the workshop</footer></blockquote>
+      </figure>
+    </div>
+  </div>
 </section>
+
+<dialog class="proof" id="proof" aria-label="Original message">
+  <button type="button" class="pf-x" id="pfClose" data-i18n-aria="work.close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <img id="pfImg" alt="">
+  <p class="pf-cap" id="pfCap"></p>
+</dialog>
 
 <!-- FAQ -->
 <section class="band gray" id="faq">
@@ -282,7 +324,7 @@
   <div class="wrap">
     <p class="foot-note" data-i18n="foot.note">All dashboards shown are samples built with dummy data. Brand names in them are fictional.</p>
     <div class="foot-cols">
-      <div><h4 data-i18n="foot.learn">Learn</h4><a href="#class" data-i18n="nav.class">Live class</a><a href="#repack" data-i18n="nav.repack">Repack</a><a href="#free" data-i18n="nav.free">Free ebook</a><a href="#work" data-i18n="nav.work">Samples</a></div>
+      <div><h4 data-i18n="foot.learn">Learn</h4><a href="#class" data-i18n="nav.class">Live class</a><a href="#repack" data-i18n="nav.repack">Repack</a><a href="#free" data-i18n="nav.free">Free ebook</a><a href="#work" data-i18n="nav.work">Samples</a><a href="#voices" data-i18n="nav.voices">Feedback</a></div>
       <div><h4 data-i18n="foot.connect">Connect</h4><a id="footThreads" href="https://www.threads.com/@ameraxnazmi" target="_blank" rel="noopener noreferrer">Threads</a><a id="footMail" href="mailto:nurulamera.nazmi@xmu.edu.my" data-bind="site.email">nurulamera.nazmi@xmu.edu.my</a><button type="button" class="copy" id="copyMail" data-i18n="about.copy">Copy email</button></div>
     </div>
     <p class="foot-legal">© <span id="yr">2026</span> Learn with Mera · Nurul Amera</p>
