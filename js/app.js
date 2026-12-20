@@ -160,13 +160,13 @@
   function renderFaq() {
     var acc = $("#acc"), open = $$(".acc-i.open", acc).map(function (n) { return n.dataset.i; });
     acc.textContent = "";
-    for (var i = 1; i <= 6; i++) (function (i) {
+    [1, 7, 2, 3, 4, 5, 6].forEach(function (i) {
       var id = "faq-a" + i, isOpen = open.indexOf(String(i)) > -1;
       var q = el("button", { class: "acc-q", type: "button", "aria-expanded": String(isOpen), "aria-controls": id }, [el("span", { text: t("faq.q" + i) }), el("i", { "aria-hidden": "true" })]);
       var item = el("div", { class: "acc-i" + (isOpen ? " open" : ""), "data-i": String(i) }, [q, el("div", { class: "acc-a", id: id, role: "region" }, [el("div", {}, [el("p", { text: t("faq.a" + i) })])])]);
       q.addEventListener("click", function () { var o = !item.classList.contains("open"); item.classList.toggle("open", o); q.setAttribute("aria-expanded", String(o)); });
       acc.appendChild(item);
-    })(i);
+    });
   }
 
   /* ---------------- nav + menu ---------------- */

@@ -110,6 +110,7 @@ window.I18N = {
     "about.copy": "Copy email", "about.copied": "Copied",
 
     "faq.title": "Questions? Answers.",
+    "faq.q7": "Can I register or pay directly on this website?", "faq.a7": "Not yet. For now, all orders and registrations go through a Google Form, where you'll find the payment details and upload your receipt. Direct registration and payment on the website is coming soon.",
     "faq.q1": "How do I pay?", "faq.a1": "Open the order or registration form, fill in your details and follow the payment details inside the form. Nothing is charged on this website.",
     "faq.q2": "When do I get the Repack?", "faq.a2": "Within 24 hours of your order, by email to the address you put in the form. If you don't see it, check your spam or junk folder.",
     "faq.q3": "When do I get the live class link?", "faq.a3": "The class link and materials are emailed to your registered address the week before the class.",
@@ -230,6 +231,7 @@ window.I18N = {
     "about.copy": "Salin emel", "about.copied": "Disalin",
 
     "faq.title": "Soalan? Jawapan.",
+    "faq.q7": "Boleh daftar atau bayar terus di website ni?", "faq.a7": "Belum lagi. Buat masa ni, semua tempahan dan pendaftaran dibuat melalui Google Form. Butiran bayaran ada dalam form tu, dan anda muat naik resit di situ. Pendaftaran dan bayaran terus di website akan datang tak lama lagi.",
     "faq.q1": "Macam mana nak bayar?", "faq.a1": "Buka borang tempahan atau pendaftaran, isi maklumat anda dan ikut maklumat bayaran dalam borang. Tiada caj dibuat di laman web ini.",
     "faq.q2": "Bila saya dapat Repack?", "faq.a2": "Dalam masa 24 jam selepas tempahan, melalui emel yang anda isi dalam borang. Kalau tak nampak, semak folder spam atau junk.",
     "faq.q3": "Bila saya dapat link kelas live?", "faq.a3": "Link kelas dan bahan diemel ke alamat yang didaftarkan seminggu sebelum kelas.",
