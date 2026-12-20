@@ -2,6 +2,15 @@
    Change any sentence here; keep the key names on the left as they are. */
 window.I18N = {
   en: {
+    "logo.lw": "Learn with",
+    "foot.next": "Next class", "foot.top": "Back to top",
+    "foot.tag": "Excel and Power BI classes by Amera, from raw data to dashboards people actually open.", "foot.follow": "Follow",
+    "faq.eyebrow": "Good to know", "faq.t1": "Questions?", "faq.t2": "Answers.", "faq.more": "Still unsure? Ask on Threads.",
+    "end.eyebrow": "Ready when you are", "end.t1": "Every sheet has a", "end.t2": "story.", "end.sub": "Let's find yours, one cell at a time.",
+    "c2s.hint": "Keep scrolling ↓", "c2s.0t": "It starts with one cell.", "c2s.0d": "Every dashboard begins somewhere small.",
+    "c2s.3t": "See the answer.", "c2s.3d": "Kuala Lumpur sells the most. Now everyone can see it.",
+    "ba.t1": "Drag to see the", "ba.t2": "difference.", "ba.before": "Before · raw data", "ba.after": "After · dashboard", "ba.aria": "Compare raw data with the finished dashboard",
+    "about.t1": "Hi,", "about.t2": "I'm Amera.", "about.photo": "Your photo goes here",
     "voices.eyebrow": "Feedback",
     "voices.title": "What participants say.",
     "voices.sub": "Real messages from past Excel and Power BI classes, straight from the class chat and DMs.",
@@ -113,6 +122,15 @@ window.I18N = {
   },
 
   ms: {
+    "logo.lw": "Learn with",
+    "foot.next": "Kelas seterusnya", "foot.top": "Kembali ke atas",
+    "foot.tag": "Kelas Excel dan Power BI bersama Amera, dari data mentah ke dashboard yang orang betul-betul nak buka.", "foot.follow": "Ikuti",
+    "faq.eyebrow": "Perlu tahu", "faq.t1": "Soalan?", "faq.t2": "Jawapan.", "faq.more": "Masih ragu? Tanya di Threads.",
+    "end.eyebrow": "Bila-bila anda bersedia", "end.t1": "Setiap sheet ada", "end.t2": "ceritanya.", "end.sub": "Jom cari cerita anda, satu sel demi satu sel.",
+    "c2s.hint": "Terus scroll ↓", "c2s.0t": "Semuanya bermula dengan satu sel.", "c2s.0d": "Setiap dashboard bermula dari sesuatu yang kecil.",
+    "c2s.3t": "Nampak jawapannya.", "c2s.3d": "Kuala Lumpur paling laris. Sekarang semua orang boleh nampak.",
+    "ba.t1": "Tarik untuk lihat", "ba.t2": "bezanya.", "ba.before": "Sebelum · data mentah", "ba.after": "Selepas · dashboard", "ba.aria": "Bandingkan data mentah dengan dashboard yang siap",
+    "about.t1": "Hai,", "about.t2": "saya Amera.", "about.photo": "Gambar anda di sini",
     "voices.eyebrow": "Maklum balas",
     "voices.title": "Kata peserta.",
     "voices.sub": "Mesej sebenar daripada peserta kelas Excel dan Power BI, terus dari chat kelas dan DM.",

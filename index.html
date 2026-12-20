@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=20261220l">
+<link rel="stylesheet" href="css/app.css?v=20261220m">
 <link rel="artifact-thumbnail" href="og.jpg">
 <!-- When your own domain is connected, replace learnwithmera.pages.dev above with it. -->
 <script type="application/ld+json">
@@ -35,10 +35,7 @@
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="logo" href="#top" aria-label="Learn with Mera, home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#21A366"/><stop offset=".55" stop-color="#8bd35a"/><stop offset="1" stop-color="#F2C811"/></linearGradient></defs><rect width="64" height="64" rx="15" class="lg-bg"/><g class="lg-grid"><path d="M11 49h42M11 35h42M11 21h42"/></g><path class="lg-line" d="M14 46 21 19 32 37 43 19 50 46" fill="none" stroke="url(#lgM)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="lg-pts" stroke-width="2.6"><circle cx="21" cy="19" r="3.6" stroke="#4fbb6c"/><circle cx="32" cy="37" r="3.6" stroke="#8bd35a"/><circle cx="43" cy="19" r="3.6" stroke="#c4cf3a"/></g><circle class="lg-end" cx="50" cy="46" r="4.6" fill="#F2C811"/></svg>
-      <span>Learn <i>with</i> Mera</span>
-    </a>
+    <a class="logo wm-logo" href="#top" aria-label="Learn with Mera, home"><small data-i18n="logo.lw">Learn with</small><b>Mera</b></a>
     <nav class="links" aria-label="Main">
       <a href="#class" data-i18n="nav.class">Live class</a>
       <a href="#repack" data-i18n="nav.repack">Repack</a>
@@ -250,6 +247,16 @@
       <h2 class="sec-title" data-i18n="work.title">See what you'll learn to build.</h2>
       <p class="sec-sub" data-i18n="work.sub">Every dashboard here is a sample made with dummy data, using techniques taught in class.</p>
     </header>
+    <div class="ba-wrap reveal">
+      <h3 class="ba-title"><span data-i18n="ba.t1">Drag to see the</span> <span class="serif" data-i18n="ba.t2">difference.</span></h3>
+      <div class="ba" id="ba" style="--x:50%">
+        <div class="ba-after"><img src="media/cafe-orders/2.webp" alt="Finished café orders sample dashboard" loading="lazy" width="1600" height="740"></div>
+        <div class="ba-before" aria-hidden="true"><div class="mess" id="mess"></div></div>
+        <span class="ba-lab l" data-i18n="ba.before">Before · raw data</span><span class="ba-lab r" data-i18n="ba.after">After · dashboard</span>
+        <div class="ba-handle" aria-hidden="true"><b><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></b></div>
+        <input type="range" min="0" max="100" value="50" id="baIn" data-i18n-aria="ba.aria" aria-label="Compare raw data with the finished dashboard">
+      </div>
+    </div>
   </div>
   <div class="gallery" id="gallery" tabindex="0" aria-label="Sample dashboards"></div>
   <div class="g-ctrl">
@@ -278,7 +285,7 @@
   <div class="wrap about reveal">
     <div class="avatar" id="avatar"><span>A</span></div>
     <p class="eyebrow" data-i18n="about.eyebrow">Who's teaching</p>
-    <h2 class="sec-title" data-i18n="about.title">Hi, I'm Amera.</h2>
+    <h2 class="sec-title"><span data-i18n="about.t1">Hi,</span> <span class="serif" data-i18n="about.t2">I'm Amera.</span></h2>
     <p class="sec-sub" data-i18n="about.p1">By day I'm a full-time academician teaching Mobile App and Unity Game Development. Part-time, I teach Excel and Power BI to people who want to turn raw data into clear answers, and into dashboards they are proud to share.</p>
     <blockquote class="quote"><p lang="ms">“Cantik tak semestinya berguna.”</p><footer data-i18n="about.quote">Pretty isn't always useful. So make it both.</footer></blockquote>
     <a class="more" id="threadsLink" href="https://www.threads.com/@ameraxnazmi" target="_blank" rel="noopener noreferrer"><span data-i18n="about.threads">Follow on Threads</span> <span class="chev" aria-hidden="true">›</span></a>
@@ -308,22 +315,36 @@
 
 <!-- FAQ -->
 <section class="band gray" id="faq">
-  <div class="wrap narrow">
-    <h2 class="sec-title reveal" data-i18n="faq.title">Questions? Answers.</h2>
+  <div class="wrap faq2">
+    <header class="faq-head reveal">
+      <h2 class="sec-title"><span data-i18n="faq.t1">Questions?</span> <span class="serif" data-i18n="faq.t2">Answers.</span></h2>
+      <p class="faq-more"><span data-i18n="faq.more">Still unsure? Ask on Threads.</span> <a href="https://www.threads.com/@ameraxnazmi" target="_blank" rel="noopener noreferrer">@ameraxnazmi ›</a></p>
+    </header>
     <div class="acc reveal" id="acc"></div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
+<footer class="foot2">
   <div class="wrap">
-    <p class="foot-note" data-i18n="foot.note">All dashboards shown are samples built with dummy data. Brand names in them are fictional.</p>
-    <div class="foot-cols">
-      <div><h4 data-i18n="foot.learn">Learn</h4><a href="#class" data-i18n="nav.class">Live class</a><a href="#repack" data-i18n="nav.repack">Repack</a><a href="#free" data-i18n="nav.free">Free ebook</a><a href="#work" data-i18n="nav.work">Samples</a><a href="#voices" data-i18n="nav.voices">Feedback</a></div>
-      
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="logo wm-logo f-logo" href="#top" aria-label="Learn with Mera, home"><small data-i18n="logo.lw">Learn with</small><b>Mera</b></a>
+        <p class="f-sign"><span data-i18n="hero.t1">From cell</span> <span class="serif" data-i18n="hero.t2">to story.</span></p>
+      </div>
+      <div class="f-side">
+        <a class="f-next" href="#class" id="fNext"><i aria-hidden="true"></i><span id="fNextText">Next class · 30 Jan</span><b aria-hidden="true">→</b></a>
+        <nav class="f-links" aria-label="Footer">
+          <a href="#class" data-i18n="nav.class">Live class</a><a href="#repack" data-i18n="nav.repack">Repack</a><a href="#free" data-i18n="nav.free">Free ebook</a><a href="#work" data-i18n="nav.work">Samples</a><a href="#voices" data-i18n="nav.voices">Feedback</a><a href="https://www.threads.com/@ameraxnazmi" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+        </nav>
+      </div>
     </div>
-    <p class="foot-legal">© <span id="yr">2026</span> Learn with Mera · Nurul Amera</p>
+    <div class="f-bot">
+      <span>© <span id="yr">2026</span> Learn with Mera · Nurul Amera</span>
+      <span class="f-note" data-i18n="foot.note">All dashboards shown are samples built with dummy data. Brand names in them are fictional.</span>
+      <a class="f-top-btn" href="#top" data-i18n-aria="foot.top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
   </div>
 </footer>
 
@@ -351,9 +372,9 @@
 </dialog>
 
 <noscript><p class="nojs">To buy the Excel Repack, use <a href="https://forms.gle/GmWaPBbFVvvBYuSw7">the order form</a>. To join the live class, use <a href="https://forms.gle/MZ1uvaVYrTr8pgK77">the registration form</a>.</p></noscript>
-<script src="js/i18n.js?v=20261220l"></script>
-<script src="js/content.js?v=20261220l"></script>
-<script src="js/edges.js?v=20261220l"></script>
-<script src="js/app.js?v=20261220l"></script>
+<script src="js/i18n.js?v=20261220m"></script>
+<script src="js/content.js?v=20261220m"></script>
+<script src="js/edges.js?v=20261220m"></script>
+<script src="js/app.js?v=20261220m"></script>
 </body>
 </html>

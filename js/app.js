@@ -239,11 +239,12 @@
     if (i === 0) runClean(); if (i === 1) buildPivot(true);
   }
   function drawStory() {
+    if (!cleanSheet || !steps.length) return;
     var mid = innerHeight * (innerWidth < 860 ? .72 : .55), best = 0;
     steps.forEach(function (s, k) { if (s.getBoundingClientRect().top < mid) best = k; });
     setStep(best);
   }
-  buildClean(); buildPivot(false);
+  if (cleanSheet) { buildClean(); buildPivot(false); }
   fill($("#sStory"), "muse-coffee/1.webp"); fill($(".rp-player"), "cafe-orders/2.webp");
 
   /* ---------------- gallery (Apple-style highlights) ---------------- */
@@ -376,8 +377,10 @@
       ]);
       var card = el("figure", { class: "v-card" }, [el("q", { text: c.text }), meta]);
       card.style.transitionDelay = ((i % 3) * 90) + "ms";
-      cards.appendChild(card); rev.observe(card);
+      cards.appendChild(card);
     });
+    var cardIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; $$(".v-card", cards).forEach(function (c, i) { c.style.transitionDelay = (Math.min(i, 3) * 90) + "ms"; c.classList.add("in"); }); cardIO.disconnect(); }); }, { threshold: .15 });
+    cardIO.observe(cards);
     var rail = $("#vRail");
     VO.chat.forEach(function (row, r) {
       var track = el("div", { class: "v-row" + (r % 2 ? " rev" : "") });
@@ -415,11 +418,65 @@
     pullWords.forEach(function (w, i) { w.classList.toggle("lit", i < n); });
   }
 
+
+  /* ---------------- PREVIEW: cell to story scene ---------------- */
+  var c2s = $(".c2s"), stg = $("#stage"), c2sDraw = function () {};
+  if (c2s && stg) (function () {
+    var fx = $("#fxText"), ref = $("#fxRef"), bar = $("#c2sBar"), csteps = $$(".c2s-step"), rowsBox = $("#rows"), chart = $("#chart");
+    var FORMULA = '=SUMIFS(Sales, Outlet, "Kuala Lumpur")';
+    var ROWS = [
+      [["Outlet"], ["Orders"], ["Cups"], ["Sales"]],
+      [[" kuala lumpur", "Kuala Lumpur"], ["2410", "2,410"], ["3,920"], ["rm48210", "RM 48,210"]],
+      [["P. Pinang", "Penang"], ["1,602"], ["2610 ", "2,610"], ["31940", "RM 31,940"]],
+      [["JB", "Johor Bahru"], ["1,371"], ["2,240"], ["RM27,380", "RM 27,380"]],
+      [["melaka ", "Melaka"], ["930"], ["1520", "1,520"], ["RM 18,620"]]];
+    var cells = [];
+    ROWS.forEach(function (r, i) { var d = el("div", { class: i ? "" : "hd" }); r.forEach(function (c, k) { var sp = el("span", { class: (k ? "n" : "") + (c[1] ? " bad" : ""), text: c[0] }); sp._c = c; d.appendChild(sp); cells.push(sp); }); rowsBox.appendChild(d); });
+    [48, 32, 27, 19, 12, 22, 15].forEach(function (v, i) { var b = el("i", { class: i ? "" : "top" }); b.style.setProperty("--h", (v / 48).toFixed(3)); b.style.transitionDelay = (i * 70) + "ms"; chart.appendChild(b); });
+    var badCells = cells.filter(function (c) { return c._c[1]; });
+    c2sDraw = function () {
+      var r = c2s.getBoundingClientRect(), total = r.height - innerHeight, p = reduce ? 1 : clamp(-r.top / total, 0, 1);
+      bar.style.width = (p * 100).toFixed(1) + "%";
+      var s = p < .1 ? 0 : p < .38 ? 1 : p < .58 ? 2 : p < .8 ? 3 : 4;
+      stg.setAttribute("data-s", s);
+      csteps.forEach(function (el2, k) { el2.classList.toggle("on", k === s); });
+      var sp = clamp((p - .1) / .26, 0, 1), shown = Math.round(clamp(sp * 2, 0, 1) * cells.length), fixed = Math.round(clamp(sp * 2 - 1, 0, 1) * badCells.length);
+      cells.forEach(function (c, i) { c.classList.toggle("on", s >= 1 && i < shown); });
+      badCells.forEach(function (c, i) { var f = s > 1 || (s === 1 && i < fixed); c.textContent = f ? c._c[1] : c._c[0]; c.classList.toggle("bad", !f); c.classList.toggle("fixed", f && s === 1); });
+      var tp = clamp((p - .38) / .14, 0, 1);
+      ref.textContent = s >= 2 ? "E3" : "A1";
+      fx.textContent = s >= 2 ? FORMULA.slice(0, Math.round(tp * FORMULA.length)) : "";
+      stg.classList.toggle("hit", s === 2 && tp >= 1);
+    };
+  })();
+
+  /* ---------------- PREVIEW: before / after ---------------- */
+  (function () {
+    var ba = $("#ba"), bi = $("#baIn"), mess = $("#mess"); if (!ba) return;
+    var M = [["", "A", "B", "C", "D", "E"], ["1", "date", "outlet ", "item", "qty", "sales"], ["2", "12/1/27", "kuala lumpur", "kopi latte", "2", "rm12.5"], ["3", "2027-01-12", "KL", "Nasi Lemak", "1", "8"], ["4", "13 jan", "Penang", "teh tarik ", "3", "RM 4.50"], ["5", "13/01/2027", "P. Pinang", "Croissant", "", "9.9"], ["6", "14 Jan 2027", "johor bahru", "Iced mocha", "1", "RM11"], ["7", "14/1", "JB", "Cendol", "2", "#VALUE!"], ["8", "15 Jan 2027", "Melaka ", "ROTI BAKAR", "1", "RM 5.00"], ["9", "15.1.27", "Ipoh", "matcha", "1", "13"], ["10", "", "", "", "", ""]];
+    var bad = { "2,1": 1, "3,1": 1, "3,2": 1, "4,1": 1, "5,1": 1, "5,2": 1, "5,4": 1, "6,2": 1, "7,1": 1, "7,2": 1, "7,5": 1, "9,1": 1, "2,5": 1, "3,5": 1, "8,4": 1 };
+    M.forEach(function (r, i) { r.forEach(function (v, k) { mess.appendChild(el("span", { class: !i ? "h" : !k ? "r" : bad[i + "," + k] ? "bad" : i === 1 ? "yl" : "", text: v })); }); });
+    bi.addEventListener("input", function () { ba.style.setProperty("--x", bi.value + "%"); });
+    var nudged = false;
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting || nudged || reduce) return; nudged = true; var t0 = performance.now(); (function f(tt) { var k = Math.min(1, (tt - t0) / 1600), v = 50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k); ba.style.setProperty("--x", v + "%"); bi.value = v; if (k < 1) requestAnimationFrame(f); })(t0); }); }, { threshold: .6 }).observe(ba);
+  })();
+
+  /* footer: next class chip */
+  function drawFootNext() {
+    var n = $("#fNext"); if (!n) return;
+    var first = upcoming()[0];
+    if (!first) { n.hidden = true; return; }
+    var d = new Date(at(first, "start") + MY);
+    $("#fNextText").textContent = t("foot.next") + " · " + d.getUTCDate() + " " + MON[lang][d.getUTCMonth()];
+    n.classList.toggle("full", first.status === "full");
+  }
+  drawFootNext(); $("#langBtn").addEventListener("click", drawFootNext);
+
   /* ---------------- scroll loop ---------------- */
   var ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(function () { ticking = false; nav.classList.toggle("line", scrollY > 10); drawHero(); drawStory(); drawVoices(); });
+    requestAnimationFrame(function () { ticking = false; nav.classList.toggle("line", scrollY > 10); drawHero(); drawStory(); drawVoices(); c2sDraw(); });
   }
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
