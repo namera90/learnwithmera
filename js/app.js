@@ -35,9 +35,11 @@
   if (!I18N[lang]) lang = "en";
   function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || ""; }
   function pick(v) { return v && typeof v === "object" && !Array.isArray(v) ? v[lang] || v.en : v; }
+  var hwFirst = true;
   function applyLang() {
     root.lang = lang;
     $$("[data-i18n]").forEach(function (n) { var s = t(n.getAttribute("data-i18n")); if (s) n.textContent = s; });
+    if (window.hwHero) hwHero(t("hero.t2"), hwFirst ? .45 : 0); hwFirst = false;
     $$("[data-i18n-aria]").forEach(function (n) { var s = t(n.getAttribute("data-i18n-aria")); if (s) n.setAttribute("aria-label", s); });
     var lb = $("#langBtn"); lb.textContent = lang === "en" ? "BM" : "EN"; lb.setAttribute("aria-label", lang === "en" ? "Bahasa Melayu" : "English");
     renderClasses(); renderFaq(); renderFree(); if (typeof stepNow !== 'undefined' && stepNow > -1) { var keep = stepNow; stepNow = -1; setStep(keep); }

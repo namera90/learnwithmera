@@ -809,3 +809,15 @@ img.book{padding:0;height:auto;aspect-ratio:auto;border-radius:4px;object-fit:co
 .f-logo.wm-logo small{font-size:11px}
 .f-logo.wm-logo b{font-size:40px}
 @media (max-width:420px){.nav-in>.wm-logo{gap:5px}.nav-in>.wm-logo small{font-size:8.5px;letter-spacing:.16em}.nav-in>.wm-logo b{font-size:27px}}
+
+/* ---------- hero handwriting ---------- */
+.hw-svg{display:inline-block;overflow:visible}
+.hw-s1{stop-color:#107C41}.hw-s2{stop-color:#21A366}.hw-s3{stop-color:#9bcf3f}.hw-s4{stop-color:#F2C811}
+.hw-p{stroke-dasharray:var(--L) var(--L);stroke-dashoffset:var(--L);fill-opacity:0;stroke-opacity:1}
+.go .hw-p{animation:hwDraw .9s cubic-bezier(.55,.1,.35,1) var(--d) forwards,hwInk .5s ease var(--d) forwards}
+@keyframes hwDraw{to{stroke-dashoffset:0}}
+@keyframes hwInk{0%,45%{fill-opacity:0}100%{fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){.hw-p,.go .hw-p{animation:none;stroke-dashoffset:0;fill-opacity:1}}
+.hero h1 .hw.hw-on{background:none;-webkit-background-clip:border-box;background-clip:border-box;padding:0;letter-spacing:0;font-family:inherit}
+.hero h1 .hw.hw-on .hw-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.is-dark .hw-s1{stop-color:#30d158}.is-dark .hw-s2{stop-color:#5ee08a}.is-dark .hw-s3{stop-color:#c4e35a}.is-dark .hw-s4{stop-color:#ffd60a}
