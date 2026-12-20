@@ -44,6 +44,7 @@
     var lb = $("#langBtn"); lb.textContent = lang === "en" ? "BM" : "EN"; lb.setAttribute("aria-label", lang === "en" ? "Bahasa Melayu" : "English");
     renderClasses(); renderFaq(); renderFree(); if (typeof stepNow !== 'undefined' && stepNow > -1) { var keep = stepNow; stepNow = -1; setStep(keep); }
     $$(".g-view").forEach(function (n) { n.textContent = t("work.view"); });
+    if (window.navInk) navInk();
   }
   $("#langBtn").addEventListener("click", function () { lang = lang === "en" ? "ms" : "en"; store.set("cs-lang", lang); applyLang(); });
 
@@ -483,5 +484,35 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 
+
+  /* ---------- nav: highlight the section in view ---------- */
+  (function () {
+    var nav = $(".links"), ink = nav && $(".nav-ink", nav); if (!ink) return;
+    var ids = ["class", "repack", "free", "work", "voices", "about"], secs = ids.map(function (id) { return document.getElementById(id); });
+    var cur = null, placed = false, raf = 0;
+    function place(a) {
+      if (!a) { ink.classList.remove("on"); return; }
+      var w = a.offsetWidth, x = a.offsetLeft;
+      if (!placed) { ink.style.transition = "none"; }
+      ink.style.width = w + "px"; ink.style.transform = "translateX(" + x + "px)";
+      if (!placed) { ink.getBoundingClientRect(); ink.style.transition = ""; placed = true; }
+      ink.classList.add("on");
+    }
+    function pick() {
+      raf = 0;
+      var line = window.innerHeight * .4, on = null;
+      secs.forEach(function (s, i) { if (!s) return; var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) on = ids[i]; });
+      if (on === cur) return; cur = on;
+      $$('.links a, .menu a').forEach(function (a) { var m = a.getAttribute("href") === "#" + on; a.classList.toggle("is-on", m); if (m) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      place(on ? $('.links a[href="#' + on + '"]') : null);
+    }
+    function ask() { if (!raf) raf = requestAnimationFrame(pick); }
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", function () { var a = cur && $('.links a[href="#' + cur + '"]'); if (a) place(a); }, { passive: true });
+    $$(".links a").forEach(function (a) { a.addEventListener("click", function () { place(a); }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var a = cur && $('.links a[href="#' + cur + '"]'); if (a) place(a); });
+    window.navInk = function () { var a = cur && $('.links a[href="#' + cur + '"]'); if (a) place(a); };
+    pick();
+  })();
   applyLang(); onScroll();
 })();
