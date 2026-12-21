@@ -114,7 +114,7 @@ window.I18N = {
     "faq.q1": "How do I pay?", "faq.a1": "Open the order or registration form, fill in your details and follow the payment details inside the form. Nothing is charged on this website.",
     "faq.q2": "When do I get the Repack?", "faq.a2": "Within 24 hours of your order, by email to the address you put in the form. If you don't see it, check your spam or junk folder.",
     "faq.q3": "When do I get the live class link?", "faq.a3": "The class link and materials are emailed to your registered address the week before the class.",
-    "faq.q4": "What if I miss the live class?", "faq.a4": "You'll still get the full class recording, so you can catch up at your own pace. There are no replacement sessions, so the recording is the way to make up a missed class.",
+    "faq.q4": "What if I miss the live class?", "faq.a4": "You'll still get the full class recording, so you can catch up at your own pace, and you can ask questions in the WhatsApp support group. There are no replacement sessions, so the recording is the way to make up a missed class.",
     "faq.q5": "Is there a certificate?", "faq.a5": "Live class participants get an e-certificate of participation. It is personal and not issued under any organisation.",
     "faq.q6": "I'm a complete beginner. Is that okay?", "faq.a6": "Yes. The classes start from the basics and build up one step at a time.",
 
@@ -235,7 +235,7 @@ window.I18N = {
     "faq.q1": "Macam mana nak bayar?", "faq.a1": "Buka borang tempahan atau pendaftaran, isi maklumat anda dan ikut maklumat bayaran dalam borang. Tiada caj dibuat di laman web ini.",
     "faq.q2": "Bila saya dapat Repack?", "faq.a2": "Dalam masa 24 jam selepas tempahan, melalui emel yang anda isi dalam borang. Kalau tak nampak, semak folder spam atau junk.",
     "faq.q3": "Bila saya dapat link kelas live?", "faq.a3": "Link kelas dan bahan diemel ke alamat yang didaftarkan seminggu sebelum kelas.",
-    "faq.q4": "Kalau terlepas kelas live?", "faq.a4": "Anda tetap dapat rakaman penuh kelas, jadi boleh tonton ikut masa sendiri. Tiada sesi gantian, jadi rakaman tu cara untuk ganti kelas yang terlepas.",
+    "faq.q4": "Kalau terlepas kelas live?", "faq.a4": "Anda tetap dapat rakaman penuh kelas, jadi boleh tonton ikut masa sendiri, dan boleh tanya soalan dalam support group WhatsApp. Tiada sesi gantian, jadi rakaman tu cara untuk ganti kelas yang terlepas.",
     "faq.q5": "Ada sijil?", "faq.a5": "Peserta kelas live dapat e-sijil penyertaan. Sijil ini peribadi dan tidak dikeluarkan di bawah mana-mana organisasi.",
     "faq.q6": "Saya betul-betul baru. Boleh ke?", "faq.a6": "Boleh. Kelas bermula dari asas dan dibina selangkah demi selangkah.",
 
