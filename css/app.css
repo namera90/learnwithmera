@@ -840,3 +840,26 @@ img.book{padding:0;height:auto;aspect-ratio:auto;border-radius:4px;object-fit:co
 .menu a.is-on::after{content:"";display:inline-block;width:8px;height:8px;margin-left:10px;border-radius:50%;vertical-align:middle;background:linear-gradient(135deg,#107C41,#F2C811);box-shadow:0 0 10px rgba(155,207,63,.8)}
 .is-dark .menu a.is-on{color:#7ee2a0}
 @media (prefers-reduced-motion:reduce){.nav-ink{transition:opacity .2s}}
+
+/* ---------- hero video + sound ---------- */
+.screen{aspect-ratio:16/9}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.snd{position:absolute;right:2.2%;bottom:3.4%;z-index:3;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 10px;border:0;border-radius:99px;cursor:pointer;
+  font:600 12px/1 var(--font,Inter),system-ui,sans-serif;letter-spacing:-.005em;color:#fff;
+  background:rgba(18,22,20,.42);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 18px -6px rgba(0,0,0,.45);
+  opacity:calc(1 - var(--off,0));transition:background .25s,box-shadow .25s,padding .35s cubic-bezier(.3,1.2,.45,1),transform .2s}
+.snd:hover{background:rgba(18,22,20,.6)}
+.snd:active{transform:scale(.95)}
+.snd:focus-visible{outline:2px solid #F2C811;outline-offset:3px}
+.snd svg{width:18px;height:18px;flex:none}
+.snd .i-on{display:none}
+.snd.on .i-on{display:block}.snd.on .i-off{display:none}
+.snd.on{background:rgba(16,124,65,.78);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 4px rgba(33,163,102,.18),0 8px 22px -6px rgba(16,124,65,.6)}
+.snd-t{white-space:nowrap;overflow:hidden;max-width:140px;transition:max-width .35s cubic-bezier(.3,1.2,.45,1),opacity .25s}
+.snd.used .snd-t{max-width:0;opacity:0}
+.snd.used{padding:0 8px;width:34px;justify-content:center;gap:0}
+.snd:not(.used)::before{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 1.5px rgba(242,200,17,.55);animation:sndPing 2.4s ease-out 1.5s 3;opacity:0;pointer-events:none}
+@keyframes sndPing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+@media (max-width:600px){.snd{height:30px;font-size:11px;padding:0 11px 0 8px}.snd svg{width:16px;height:16px}.snd.used{width:30px;padding:0 7px}}
+@media (prefers-reduced-motion:reduce){.snd::before{animation:none}}

@@ -45,6 +45,7 @@
     renderClasses(); renderFaq(); renderFree(); if (typeof stepNow !== 'undefined' && stepNow > -1) { var keep = stepNow; stepNow = -1; setStep(keep); }
     $$(".g-view").forEach(function (n) { n.textContent = t("work.view"); });
     if (window.navInk) navInk();
+    if (typeof sndSync === "function" && $("#sndBtn")) sndSync();
   }
   $("#langBtn").addEventListener("click", function () { lang = lang === "en" ? "ms" : "en"; store.set("cs-lang", lang); applyLang(); });
 
@@ -183,10 +184,27 @@
 
   /* ---------------- hero: MacBook opens as you scroll, screen cycles samples ---------------- */
   var stage = $("#macStage"), mac = $("#mac"), lid = $("#lid"), screen = $("#screen");
-  var SHOTS = [["orchid-ember", "1.webp"], ["lembayu-excel", "1.webp"], ["sales-report", "1.webp"], ["kinora", "1.webp"], ["muse-coffee", "1.webp"], ["pearl-tide", "1.webp"], ["lembayu", "2.webp"], ["smartpay-meetings", "1.webp"], ["cafe-orders", "2.webp"]];
-  var shots = [fill($("img", screen), "orchid-ember/1.webp")], si = 0;
-  SHOTS.slice(1).forEach(function (s) { var im = rimg("media/" + s[0] + "/" + s[1], { alt: "", loading: "lazy", decoding: "async", width: "1600", height: "890" }, "(max-width:700px) 92vw, 860px"); fill(im, s[0] + "/" + s[1]); screen.appendChild(im); shots.push(im); });
-  if (!reduce) setInterval(function () { if (document.hidden) return; var r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; shots[si].classList.remove("on"); si = (si + 1) % shots.length; shots[si].classList.add("on"); }, 3800);
+  var vid = $("#heroVid"), snd = $("#sndBtn"), vidIn = false;
+  function vidPlay() { if (!vid) return; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+  function sndSync() {
+    var on = !vid.muted;
+    snd.classList.toggle("on", on); snd.setAttribute("aria-pressed", String(on));
+    snd.setAttribute("aria-label", t(on ? "hero.sndOff" : "hero.sndOn"));
+  }
+  if (vid) {
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      vidIn = es[0].isIntersecting;
+      if (vidIn && !document.hidden && (!reduce || !vid.muted)) vidPlay(); else vid.pause();
+    }, { threshold: .25 }).observe(stage);
+    else if (!reduce) vidPlay();
+    document.addEventListener("visibilitychange", function () { if (document.hidden) vid.pause(); else if (vidIn && (!reduce || !vid.muted)) vidPlay(); });
+    snd.addEventListener("click", function () {
+      vid.muted = !vid.muted;
+      if (!vid.muted) { vid.volume = 1; vidPlay(); }
+      snd.classList.add("used"); sndSync();
+    });
+    sndSync();
+  }
   function drawHero() {
     var r = stage.getBoundingClientRect();
     var p = reduce ? 1 : clamp((innerHeight - r.top) / (innerHeight * .75), 0, 1), e = easeOut(p);

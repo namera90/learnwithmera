@@ -35,7 +35,7 @@ window.I18N = {
 
     "hero.eyebrow": "Excel & Power BI classes",
     "hero.t1": "From cell",
-    "hero.t2": "to story.",
+    "hero.t2": "to story.", "hero.snd": "Tap for sound", "hero.sndOn": "Turn sound on", "hero.sndOff": "Turn sound off", "hero.vid": "Sample dashboards from Learn with Mera",
     "hero.sub": "Learn to clean messy data, find the answer, and build dashboards people actually want to open.",
     "hero.cta1": "Register for January",
     "hero.cta2": "Get the Repack",
@@ -156,7 +156,7 @@ window.I18N = {
 
     "hero.eyebrow": "Kelas Excel & Power BI",
     "hero.t1": "Dari sel",
-    "hero.t2": "ke cerita.",
+    "hero.t2": "ke cerita.", "hero.snd": "Tekan untuk bunyi", "hero.sndOn": "Hidupkan bunyi", "hero.sndOff": "Matikan bunyi", "hero.vid": "Contoh dashboard daripada Learn with Mera",
     "hero.sub": "Belajar kemaskan data yang bersepah, cari jawapan, dan bina dashboard yang orang memang nak buka.",
     "hero.cta1": "Daftar kelas Januari",
     "hero.cta2": "Dapatkan Repack",
