@@ -109,6 +109,9 @@ window.I18N = {
     "about.teamd": "Private Excel and Power BI workshops for companies. Email your team size and what you want to achieve.",
     "about.copy": "Copy email", "about.copied": "Copied",
 
+    "soon.badge": "Coming soon", "soon.peek": "Sneak peek", "soon.peekAria": "Sneak peek of a Power BI dashboard", "soon.notify": "Get notified on Threads",
+    "soon.c.t1": "Power BI", "soon.c.t2": "for Beginners.", "soon.c.desc": "Another live class on the way. Turn raw data into your first Power BI dashboard, step by step.", "soon.c.date": "Date to be announced",
+    "soon.r.t1": "Power BI", "soon.r.t2": "Repack.", "soon.r.desc": "The Power BI class recording and ebook, to watch on your own schedule.", "soon.r.date": "Release date to be announced", "soon.r.alt": "Free Power BI ebook while you wait",
     "faq.title": "Questions? Answers.",
     "faq.q7": "Can I register or pay directly on this website?", "faq.a7": "Not yet. For now, all orders and registrations go through a Google Form, where you'll find the payment details and upload your receipt. Direct registration and payment on the website is coming soon.",
     "faq.q1": "How do I pay?", "faq.a1": "Open the order or registration form, fill in your details and follow the payment details inside the form. Nothing is charged on this website.",
@@ -230,6 +233,9 @@ window.I18N = {
     "about.teamd": "Bengkel Excel dan Power BI khas untuk syarikat. Emel saiz pasukan dan apa yang anda mahu capai.",
     "about.copy": "Salin emel", "about.copied": "Disalin",
 
+    "soon.badge": "Akan datang", "soon.peek": "Intai sikit", "soon.peekAria": "Intai dashboard Power BI", "soon.notify": "Dapatkan makluman di Threads",
+    "soon.c.t1": "Power BI", "soon.c.t2": "untuk Pemula.", "soon.c.desc": "Satu lagi kelas live sedang disiapkan. Ubah data mentah jadi dashboard Power BI pertama anda, langkah demi langkah.", "soon.c.date": "Tarikh akan diumumkan",
+    "soon.r.t1": "Power BI", "soon.r.t2": "Repack.", "soon.r.desc": "Rakaman kelas Power BI dan ebook, untuk ditonton ikut masa anda.", "soon.r.date": "Tarikh pelancaran akan diumumkan", "soon.r.alt": "Ebook Power BI percuma sementara menunggu",
     "faq.title": "Soalan? Jawapan.",
     "faq.q7": "Boleh daftar atau bayar terus di website ni?", "faq.a7": "Belum lagi. Buat masa ni, semua tempahan dan pendaftaran dibuat melalui Google Form. Butiran bayaran ada dalam form tu, dan anda muat naik resit di situ. Pendaftaran dan bayaran terus di website akan datang tak lama lagi.",
     "faq.q1": "Macam mana nak bayar?", "faq.a1": "Buka borang tempahan atau pendaftaran, isi maklumat anda dan ikut maklumat bayaran dalam borang. Tiada caj dibuat di laman web ini.",

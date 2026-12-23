@@ -532,5 +532,10 @@
     window.navInk = function () { var a = cur && $('.links a[href="#' + cur + '"]'); if (a) place(a); };
     pick();
   })();
+  /* ---------- coming soon: tap to peek ---------- */
+  $$(".soon-peek").forEach(function (b) {
+    var tmr = 0;
+    b.addEventListener("click", function () { b.classList.add("open"); clearTimeout(tmr); tmr = setTimeout(function () { b.classList.remove("open"); }, 2600); });
+  });
   applyLang(); onScroll();
 })();
