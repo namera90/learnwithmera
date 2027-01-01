@@ -89,6 +89,85 @@
     return box;
   }
   function upcoming() { var now = Date.now(); return CLASSES.filter(function (c) { return at(c, "end") > now; }).sort(function (a, b) { return at(a, "start") - at(b, "start"); }); }
+
+  /* ---------- sold out: an Excel cell that returns #FULL! ---------- */
+  var SITE_ = window.SITE || {};
+  function soldCell(c, mini) {
+    var f = '=SEATS_LEFT(A2)';
+    var menu = el("div", { class: "xm", role: "menu", hidden: "" }, [
+      el("p", { class: "xm-t", text: t("sold.menuT") }),
+      el("a", { class: "xm-i", role: "menuitem", href: "#repack", text: t("sold.m1") }),
+      el("a", { class: "xm-i", role: "menuitem", href: safeUrl(SITE_.threads || "https://www.threads.com/@ameraxnazmi"), target: "_blank", rel: "noopener noreferrer", text: t("sold.m2") }),
+      el("span", { class: "xm-i off", role: "menuitem", "aria-disabled": "true", title: t("sold.nice"), text: t("sold.m3") })
+    ]);
+    var tag = el("button", { class: "xc-tag", type: "button", "aria-haspopup": "menu", "aria-expanded": "false", "aria-label": t("sold.tip") }, [el("span", { text: "!" })]);
+    tag.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; tag.setAttribute("aria-expanded", String(open)); });
+    document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target)) { menu.hidden = true; tag.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { menu.hidden = true; tag.setAttribute("aria-expanded", "false"); tag.focus(); } });
+    var fx = el("code", { class: "xc-f", "data-f": f, "aria-hidden": "true" });
+    var wrap = el("div", { class: "xc" + (mini ? " mini" : ""), role: "img", "aria-label": t("sold.aria") }, [
+      el("div", { class: "xc-bar" }, [el("span", { class: "xc-ref", text: "B2" }), el("span", { class: "xc-fx", text: "fx" }), fx]),
+      el("div", { class: "xc-grid" }, [
+        el("span", { class: "xc-h" }), el("span", { class: "xc-h", text: "A" }), el("span", { class: "xc-h on", text: "B" }),
+        el("span", { class: "xc-n", text: "1" }), el("span", { class: "xc-c lbl", text: t("sold.colA") }), el("span", { class: "xc-c lbl", text: t("sold.colB") }),
+        el("span", { class: "xc-n on", text: "2" }), el("span", { class: "xc-c", text: pick(c.title).replace(/ (for Beginners|untuk Pemula)$/, "") }),
+        el("span", { class: "xc-c sel" }, [el("i", { class: "xc-tri" }), el("b", { class: "xc-v", text: "#FULL!" }), el("i", { class: "xc-handle" })]),
+        el("span", { class: "xc-n", text: "3" }), el("span", { class: "xc-c" }), el("span", { class: "xc-c" })
+      ]),
+      mini ? null : tag, mini ? null : menu
+    ]);
+    if (mini) wrap.removeAttribute("role");
+    soldRun(wrap);
+    return wrap;
+  }
+  function soldRun(wrap) {
+    var fx = $(".xc-f", wrap), txt = fx.getAttribute("data-f");
+    var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (rm) { fx.textContent = txt; wrap.classList.add("done"); return; }
+    new IntersectionObserver(function (es, o) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; o.disconnect();
+        var i = 0; wrap.classList.add("typing");
+        (function step() { fx.textContent = txt.slice(0, ++i); if (i < txt.length) setTimeout(step, 55 + Math.random() * 45); else { wrap.classList.remove("typing"); wrap.classList.add("calc"); setTimeout(function () { wrap.classList.remove("calc"); wrap.classList.add("done"); }, 650); } })();
+      });
+    }, { threshold: .55 }).observe(wrap);
+  }
+  function soldCard(c, d) {
+    var card = el("div", { class: "cls-card sold" }, [
+      el("p", { class: "sold-badge", text: t("sold.badge") }),
+      el("p", { class: "cls-date" }, [el("small", { text: DAY[lang][d.getUTCDay()] + " · " + d.getUTCFullYear() }), d.getUTCDate() + " " + MON[lang][d.getUTCMonth()]]),
+      el("p", { class: "cls-name", text: pick(c.title) }),
+      el("p", { class: "cls-meta", text: hm(c.start) + " – " + hm(c.end) + " (" + t("class.time") + ")" }),
+      soldCell(c, false),
+      el("p", { class: "sold-thanks", text: t("sold.thanks") }),
+      el("div", { class: "sold-act" }, [
+        el("a", { class: "pill", href: "#repack", text: t("sold.m1") }),
+        el("a", { class: "more", href: safeUrl(SITE_.threads || "https://www.threads.com/@ameraxnazmi"), target: "_blank", rel: "noopener noreferrer" }, [el("span", { text: t("sold.next") }), " ", el("span", { class: "chev", "aria-hidden": "true", text: "›" })])
+      ])
+    ]);
+    var topics = (pick(c.topics) || []).map(function (x) { return el("li", { class: /\bAI\b/.test(x) ? "ai" : "", text: x }); });
+    var gets = (pick(c.includes) || []).map(function (x) { return el("li", {}, [icon("M5 12.5l4.5 4.5L19 7.5"), x]); });
+    return el("div", { class: "cls is-sold" }, [card, el("div", {}, [
+      el("p", { class: "inc-h", text: t("class.learn") }), el("ol", { class: "topics" }, topics),
+      el("p", { class: "inc-h", text: t("class.get") }), el("ul", { class: "chips" }, gets)])]);
+  }
+  function soldTile(first) {
+    var tile = $("#tClass"), full = first.status === "full";
+    tile.classList.toggle("is-sold", full);
+    var old = $(".t-sold", tile); if (old) old.remove();
+    $(".t-kicker", tile).textContent = full ? t("b.sold") : t("b.class");
+    var cta = $(".t-foot .t-cta span", tile); if (cta) cta.textContent = full ? t("hero.cta2") : t("b.register");
+    tile.setAttribute("href", full ? "#class" : "#class");
+    if (full) $("#tCount").after(el("div", { class: "t-sold" }, [soldCell(first, true)]));
+  }
+  function soldHero(first) {
+    var full = first.status === "full", p = $(".hero .ctas .pill"), m = $(".hero .ctas .more");
+    if (!p || !m) return;
+    if (full) {
+      p.setAttribute("href", "#repack"); p.textContent = t("hero.cta2"); p.removeAttribute("data-i18n");
+      m.setAttribute("href", "#class"); m.firstElementChild.textContent = t("hero.full"); m.firstElementChild.removeAttribute("data-i18n");
+    }
+  }
   function renderClasses() {
     var list = upcoming(), box = $("#classBox"), tile = $("#tClass");
     box.textContent = ""; counters = [];
@@ -104,8 +183,11 @@
     var tcp = $("#tClassPrice"); tcp.classList.remove("px", "on"); tcp.textContent = first.price; priceFx(tcp);
     if (first.status !== "full") { var tb = countBoxes(""); while (tb.firstChild) tc.appendChild(tb.firstChild); counters.push({ n: tc, at: at(first, "start") }); }
 
+    soldTile(first);
+    soldHero(first);
     list.forEach(function (c) {
       var d = new Date(at(c, "start") + MY), full = c.status === "full";
+      if (full) { box.appendChild(soldCard(c, d)); return; }
       var card = el("div", { class: "cls-card" }, [
         full ? el("span", { class: "cls-full", text: t("class.full") }) : null,
         el("p", { class: "cls-date" }, [el("small", { text: DAY[lang][d.getUTCDay()] + " · " + d.getUTCFullYear() }), d.getUTCDate() + " " + MON[lang][d.getUTCMonth()]]),

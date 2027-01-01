@@ -38,6 +38,10 @@ window.I18N = {
     "hero.t2": "to story.", "hero.snd": "Tap for sound", "hero.sndOn": "Turn sound on", "hero.sndOff": "Turn sound off", "hero.vid": "Sample dashboards from Learn with Mera",
     "hero.sub": "Learn to clean messy data, find the answer, and build dashboards people actually want to open.",
     "hero.cta1": "Register for January",
+    "sold.badge": "Sold out", "sold.colA": "Class", "sold.colB": "Seats left", "sold.aria": "The January Excel class is sold out. Every seat is taken.",
+    "sold.tip": "Every seat is taken. What now?", "sold.menuT": "Seats Full Error", "sold.m1": "Get the Excel Repack", "sold.m2": "Tell me about the next class", "sold.m3": "Ignore error", "sold.nice": "Nice try",
+    "sold.thanks": "Every seat is taken. Thank you for registering. The Excel Repack has a past class recording, ready today.", "sold.next": "Get notified about the next class",
+    "hero.full": "January class is sold out", "b.sold": "Live class · Sold out",
     "hero.cta2": "Get the Repack",
 
     "hl.title": "Get the highlights.",
@@ -165,6 +169,10 @@ window.I18N = {
     "hero.t2": "ke cerita.", "hero.snd": "Tekan untuk bunyi", "hero.sndOn": "Hidupkan bunyi", "hero.sndOff": "Matikan bunyi", "hero.vid": "Contoh dashboard daripada Learn with Mera",
     "hero.sub": "Belajar kemaskan data yang bersepah, cari jawapan, dan bina dashboard yang orang memang nak buka.",
     "hero.cta1": "Daftar kelas Januari",
+    "sold.badge": "Habis dijual", "sold.colA": "Kelas", "sold.colB": "Tempat kosong", "sold.aria": "Kelas Excel Januari sudah penuh. Semua tempat sudah diambil.",
+    "sold.tip": "Semua tempat dah penuh. Nak buat apa?", "sold.menuT": "Ralat Tempat Penuh", "sold.m1": "Dapatkan Excel Repack", "sold.m2": "Beritahu saya kelas seterusnya", "sold.m3": "Abaikan ralat", "sold.nice": "Cubaan yang bagus",
+    "sold.thanks": "Semua tempat dah penuh. Terima kasih kepada yang mendaftar. Excel Repack ada rakaman kelas lepas, boleh dapat hari ini.", "sold.next": "Tahu bila kelas seterusnya dibuka",
+    "hero.full": "Kelas Januari dah penuh", "b.sold": "Kelas live · Penuh",
     "hero.cta2": "Dapatkan Repack",
 
     "hl.title": "Sorotan utama.",

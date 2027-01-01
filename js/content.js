@@ -58,7 +58,7 @@ window.CLASSES = [
     start: "10:00",
     end: "12:30",
     price: "RM30",
-    status: "open",
+    status: "full",
     register: "https://forms.gle/MZ1uvaVYrTr8pgK77",
     topics: {
       en: ["Data cleaning", "XLOOKUP and VLOOKUP", "PivotTables", "Dashboard design", "Using AI to work faster in Excel"],
