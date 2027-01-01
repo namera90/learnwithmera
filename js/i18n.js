@@ -82,7 +82,7 @@ window.I18N = {
     "repack.buy": "Buy",
     "repack.closed": "Sold out for now",
     "repack.once": "One-time payment",
-    "repack.note": "You order and pay through a Google Form. Access arrives by email within 24 hours, so check spam too.",
+    "repack.note": "Pay by DuitNow QR right here and attach your receipt. Access arrives by email within 24 hours, so check spam too.",
 
     "free.eyebrow": "Free download",
     "free.title": "Start with Power BI. Free.",
@@ -213,7 +213,7 @@ window.I18N = {
     "repack.buy": "Beli",
     "repack.closed": "Habis buat masa ini",
     "repack.once": "Bayar sekali",
-    "repack.note": "Tempahan dan bayaran melalui Google Form. Akses dihantar melalui emel dalam masa 24 jam, semak juga folder spam.",
+    "repack.note": "Bayar melalui DuitNow QR terus di sini dan lampirkan resit. Akses dihantar melalui emel dalam masa 24 jam, semak juga folder spam.",
 
     "free.eyebrow": "Muat turun percuma",
     "free.title": "Mula dengan Power BI. Percuma.",
