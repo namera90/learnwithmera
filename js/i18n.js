@@ -42,7 +42,7 @@ window.I18N = {
     "sold.tip": "Every seat is taken. What now?", "sold.menuT": "Seats Full Error", "sold.m1": "Get the Excel Repack", "sold.m2": "Tell me about the next class", "sold.m3": "Ignore error", "sold.nice": "Nice try",
     "sold.thanks": "Every seat is taken. Thank you for registering. The Excel Repack has a past class recording, ready today.", "sold.next": "Get notified about the next class",
     "hero.full": "January class is sold out", "b.sold": "Live class · Sold out",
-    "hero.cta2": "Get the Repack",
+    "hero.cta2": "Get the Repack", "hero.buy": "Buy Repack",
 
     "hl.title": "Get the highlights.",
     "b.class": "Upcoming live class",
@@ -173,7 +173,7 @@ window.I18N = {
     "sold.tip": "Semua tempat dah penuh. Nak buat apa?", "sold.menuT": "Ralat Tempat Penuh", "sold.m1": "Dapatkan Excel Repack", "sold.m2": "Beritahu saya kelas seterusnya", "sold.m3": "Abaikan ralat", "sold.nice": "Cubaan yang bagus",
     "sold.thanks": "Semua tempat dah penuh. Terima kasih kepada yang mendaftar. Excel Repack ada rakaman kelas lepas, boleh dapat hari ini.", "sold.next": "Tahu bila kelas seterusnya dibuka",
     "hero.full": "Kelas Januari dah penuh", "b.sold": "Kelas live · Penuh",
-    "hero.cta2": "Dapatkan Repack",
+    "hero.cta2": "Dapatkan Repack", "hero.buy": "Beli Repack",
 
     "hl.title": "Sorotan utama.",
     "b.class": "Kelas live akan datang",

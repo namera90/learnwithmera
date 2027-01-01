@@ -164,7 +164,7 @@
     var full = first.status === "full", p = $(".hero .ctas .pill"), m = $(".hero .ctas .more");
     if (!p || !m) return;
     if (full) {
-      p.setAttribute("href", "#repack"); p.textContent = t("b.buy"); p.removeAttribute("data-i18n");
+      p.setAttribute("href", "#repack"); p.textContent = t("hero.buy"); p.removeAttribute("data-i18n");
       m.setAttribute("href", "#class"); m.firstElementChild.textContent = t("hero.full"); m.firstElementChild.removeAttribute("data-i18n");
     }
   }
