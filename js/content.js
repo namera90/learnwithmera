@@ -25,7 +25,7 @@ window.REPACK = {
   name: "Excel Repack",
   price: "RM20",
   // Google Form where people order and pay
-  order: "https://forms.gle/GmWaPBbFVvvBYuSw7",
+  order: "/checkout?p=excel-repack",
   // set to false to show "Sold out for now" instead of the buy button
   open: true,
 };

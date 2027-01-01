@@ -8,14 +8,13 @@
 <meta name="claude:search" content="A checkout page for Learn with Mera class recordings. A green wallet-style pass shows the chosen Repack and total; below, pick a Repack, enter name, email and WhatsApp, pay by DuitNow QR and attach up to three receipts. Styled like a premium iPhone checkout.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css?v=20270101j">
-<link rel="stylesheet" href="css/order.css?v=14">
-<script src="js/order.js?v=13" defer></script>
+<link rel="stylesheet" href="css/order.css?v=15">
+<script src="js/order.js?v=14" defer></script>
 </head>
 <body class="co">
 <main class="co-in">
   <nav class="co-nav">
     <a href="/" class="co-back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Learn with Mera</a>
-    <span class="co-test">Test</span>
   </nav>
 
   <form id="f" novalidate>
@@ -117,25 +116,9 @@
     <h2>Order received</h2>
     <p>We'll confirm your payment and email your access within 24 hours. Check your spam folder too.</p>
     <p class="ref" id="ref"></p>
-    <button class="again" type="button" id="again">Submit another test</button>
+    <button class="again" type="button" id="again">Place another order</button>
   </section>
 
-  <details class="setup">
-    <summary>Connect Google Drive<small>Setup for testing · only for Amera</small></summary>
-    <ol>
-      <li>Open <b>script.google.com</b> with your personal Gmail and press <b>New project</b>.</li>
-      <li>Delete what's there, paste the code below and press <b>Save</b>.</li>
-      <li>Choose <b>setup</b> in the function menu, press <b>Run</b> and allow access. Google warns that the app isn't verified, which is normal for your own script: tap <b>Advanced</b>, then <b>Go to project</b>.</li>
-      <li><b>Deploy › New deployment ›</b> type <b>Web app</b>. Execute as <b>Me</b>, who has access <b>Anyone</b>. Press Deploy.</li>
-      <li>Copy the <b>Web app URL</b> (it ends in /exec) and paste it here.</li>
-    </ol>
-    <div class="code"><pre id="code">Loading…</pre><button type="button" id="copy">Copy</button></div>
-    <div class="grp">
-      <div class="row fld"><label for="api">URL</label><input id="api" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…/exec"></div>
-    </div>
-    <div class="setup-act"><span class="st" id="st">Demo mode</span><button type="button" id="saveApi">Save</button></div>
-    <p class="hint">Kept only in this browser while testing.</p>
-  </details>
 </main>
 </body>
 </html>

@@ -15,6 +15,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // bundle hides itself after the offer ends
   if (Date.now() > Date.parse("2027-01-04T23:59:59+08:00")) document.querySelectorAll("[data-combo]").forEach(n => n.remove());
+  const want = new URLSearchParams(location.search).get("p");
+  const pick = want && /^[a-z-]{3,20}$/.test(want) && form.querySelector('input[name=product][value="' + want + '"]');
+  if (pick) pick.checked = true;
   if (!form.querySelector("input[name=product]:checked")) { const first = form.querySelector("input[name=product]"); if (first) first.checked = true; }
 
 
@@ -35,7 +38,9 @@ document.addEventListener("DOMContentLoaded", function () {
   form.addEventListener("input", e => { const er = $("e-" + e.target.id); if (er) { er.textContent = ""; e.target.removeAttribute("aria-invalid"); } });
   $("agree").addEventListener("change", () => { $("e-agree").textContent = ""; });
 
-  // endpoint (test only: kept in this browser)
+  // endpoint: fixed on the live checkout; the setup panel exists only on a local test copy
+  if (!$("saveApi")) api = API_DEFAULT;
+  else {
   function setApi(v) {
     api = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v) ? v : "";
     $("st").textContent = api ? "Connected to your Drive" : "Demo mode";
@@ -58,6 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
     catch (e) { const r = document.createRange(); r.selectNodeContents($("code")); getSelection().removeAllRanges(); getSelection().addRange(r); $("copy").textContent = "Selected"; }
     setTimeout(() => $("copy").textContent = "Copy", 2000);
   });
+
+  }
 
   // receipts: up to 3
   const drop = $("drop"), inp = $("rcpt"), grid = $("thumbs");

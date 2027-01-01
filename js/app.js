@@ -8,7 +8,7 @@
   var SITE = window.SITE || {}, REPACK = window.REPACK || {}, FREE = window.FREEBIE || null, CLASSES = window.CLASSES || [], PROJECTS = window.PROJECTS || [], I18N = window.I18N || { en: {} };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var easeOut = function (x) { return 1 - Math.pow(1 - x, 3); };
-  var safeUrl = function (u) { return /^https:\/\//i.test(u || "") ? u : "#"; };
+  var safeUrl = function (u) { return /^(https:\/\/|\/(?![\/\\]))/i.test(u || "") ? u : "#"; };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
