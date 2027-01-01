@@ -532,6 +532,18 @@
     window.navInk = function () { var a = cur && $('.links a[href="#' + cur + '"]'); if (a) place(a); };
     pick();
   })();
+  /* ---------- New Year bundle countdown (hides itself when it ends) ---------- */
+  (function () {
+    var c = $("#combo"); if (!c) return;
+    var end = Date.parse(c.getAttribute("data-end")), promos = $$("[data-combo]"), iv = 0;
+    function up() {
+      var s = Math.floor((end - Date.now()) / 1000);
+      if (!(s > 0)) { c.hidden = true; promos.forEach(function (n) { n.hidden = true; }); clearInterval(iv); return; }
+      var v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+      $$("b[data-cu]", c).forEach(function (b) { var u = b.getAttribute("data-cu"), x = u === "d" ? String(v[u]) : String(v[u]).padStart(2, "0"); if (b.textContent !== x) b.textContent = x; });
+    }
+    up(); iv = setInterval(up, 1000);
+  })();
   /* ---------- coming soon: tap to peek ---------- */
   $$(".soon-peek").forEach(function (b) {
     var tmr = 0;
