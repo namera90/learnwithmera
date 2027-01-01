@@ -1,19 +1,19 @@
-/**
- * Learn with Mera — website orders into Google Drive
- *
- * When someone submits the order form on learnwithmera.app, this script:
- *   1. Checks the request (spam trap, rate limits, field rules, real file type)
- *   2. Saves the receipt in a PRIVATE Drive folder: "Learn with Mera — Receipts/<product>"
- *   3. Adds one row to the Google Sheet "Learn with Mera — Orders"
- *   4. Emails you a short notification
- *
- * Nothing is shared: the folder, the files and the Sheet stay private to your Google account.
- * This file holds no passwords or keys, so it is safe for it to be public.
- */
+// Learn with Mera — website orders into Google Drive
+//
+// When someone submits the order form on learnwithmera.app, this script:
+// 1. Checks the request (spam trap, rate limits, field rules, real file type)
+// 2. Saves the receipts (1 to 3 files) in a PRIVATE Drive folder: "Learn with Mera — Receipts/<product>"
+// 3. Adds one row to the Google Sheet "Learn with Mera — Orders"
+// 4. Emails you a short notification
+//
+// Nothing is shared: the folder, the files and the Sheet stay private to your Google account.
+// This file holds no passwords or keys, so it is safe for it to be public.
 
 var SHEET_NAME  = 'Learn with Mera — Orders';
 var FOLDER_NAME = 'Learn with Mera — Receipts';
-var MAX_BYTES   = 8 * 1024 * 1024;   // largest receipt accepted (8 MB)
+var MAX_BYTES   = 8 * 1024 * 1024;   // largest receipt accepted (8 MB each)
+var MAX_FILES   = 3;                 // receipts per order
+var MAX_TOTAL   = 20 * 1024 * 1024;  // all receipts together
 var NOTIFY      = true;              // false = no email notifications
 var TZ          = 'Asia/Kuala_Lumpur';
 
@@ -38,8 +38,8 @@ function doGet() {
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
-    // 0. Size check before reading anything (8 MB file is about 11 MB as text)
-    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 12 * 1024 * 1024) return out({ ok: false, error: 'filesize' });
+    // 0. Size check before reading anything (20 MB of files is about 27 MB as text)
+    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 30 * 1024 * 1024) return out({ ok: false, error: 'filesize' });
 
     var d;
     try { d = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: 'bad' }); }
@@ -70,23 +70,33 @@ function doPost(e) {
     var g = Number(cache.get('g') || 0), em = Number(cache.get(ek) || 0), dy = Number(cache.get('d:' + day) || 0);
     if (g >= LIMIT_GLOBAL_10MIN || em >= LIMIT_EMAIL_10MIN || dy >= LIMIT_DAY) return out({ ok: false, error: 'busy' });
 
-    // 4. File: declared type must be allowed AND the bytes must really be that type
-    var type = String(d.fileType || '');
-    if (!TYPES[type]) return out({ ok: false, error: 'filetype' });
-    var bytes;
-    try { bytes = Utilities.base64Decode(String(d.fileData || '')); } catch (x) { return out({ ok: false, error: 'filetype' }); }
-    if (!bytes.length || bytes.length > MAX_BYTES) return out({ ok: false, error: 'filesize' });
-    if (!realType(bytes, type)) return out({ ok: false, error: 'filetype' });
+    // 4. Files: 1 to 3; each declared type must be allowed AND the bytes must really be that type
+    if (!Array.isArray(d.files) || d.files.length < 1 || d.files.length > MAX_FILES) return out({ ok: false, error: 'files' });
+    var blobs = [], total = 0;
+    for (var i = 0; i < d.files.length; i++) {
+      var f = d.files[i] || {}, type = String(f.type || ''), bytes;
+      if (!TYPES[type]) return out({ ok: false, error: 'filetype' });
+      try { bytes = Utilities.base64Decode(String(f.data || '')); } catch (x) { return out({ ok: false, error: 'filetype' }); }
+      if (!bytes.length || bytes.length > MAX_BYTES) return out({ ok: false, error: 'filesize' });
+      total += bytes.length;
+      if (total > MAX_TOTAL) return out({ ok: false, error: 'filesize' });
+      if (!realType(bytes, type)) return out({ ok: false, error: 'filetype' });
+      blobs.push({ bytes: bytes, type: type });
+    }
 
     // 5. Save privately
     var ref = 'LWM-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd') + '-' + Utilities.getUuid().slice(0, 6).toUpperCase();
     var safeName = name.replace(/^'/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'buyer';
-    var folder = subFolder(rootFolder(), p.name);
-    var file = folder.createFile(Utilities.newBlob(bytes, type, ref + '_' + safeName + '.' + TYPES[type]));
-    try { file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (x) {}
+    var folder = subFolder(rootFolder(), p.name), links = [];
+    for (var j = 0; j < blobs.length; j++) {
+      var suffix = blobs.length > 1 ? '_' + (j + 1) : '';
+      var file = folder.createFile(Utilities.newBlob(blobs[j].bytes, blobs[j].type, ref + '_' + safeName + suffix + '.' + TYPES[blobs[j].type]));
+      try { file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE); } catch (x) {}
+      links.push(file.getUrl());
+    }
 
     var sh = sheet();
-    sh.appendRow([new Date(), ref, name, "'" + email, "'" + phone, p.name, 'RM' + p.price, file.getUrl(), 'New', '']);
+    sh.appendRow([new Date(), ref, name, "'" + email, "'" + phone, p.name, 'RM' + p.price, links.join('\n'), 'New', '']);
 
     cache.put('g', String(g + 1), 600);
     cache.put(ek, String(em + 1), 600);
@@ -98,7 +108,7 @@ function doPost(e) {
         'New order ' + ref + ' · ' + p.name,
         'Ref: ' + ref + '\nName: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone +
         '\nProduct: ' + p.name + ' (RM' + p.price + ')' +
-        '\n\nReceipt: ' + file.getUrl() + '\nSheet: ' + sh.getParent().getUrl() +
+        '\n\nReceipts:\n' + links.join('\n') + '\nSheet: ' + sh.getParent().getUrl() +
         '\n\nCheck the money is in your RHB account before sending access. Receipts can be faked.');
     }
     return out({ ok: true, ref: ref });
@@ -110,7 +120,7 @@ function doPost(e) {
   }
 }
 
-/* ---------- helpers ---------- */
+// ---------- helpers ----------
 
 function out(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);

@@ -2,96 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Order test · Learn with Mera</title>
+<title>Checkout · Learn with Mera</title>
+<meta name="claude:search" content="A checkout page for Learn with Mera class recordings. A green wallet-style pass shows the chosen Repack and total; below, pick a Repack, enter name, email and WhatsApp, pay by DuitNow QR and attach up to three receipts. Styled like a premium iPhone checkout.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css?v=20270101j">
-<link rel="stylesheet" href="css/order.css?v=2">
-<script src="js/order.js?v=2" defer></script>
+<link rel="stylesheet" href="css/order.css?v=14">
+<script src="js/order.js?v=13" defer></script>
 </head>
-<body>
-<main class="ot">
-  <div class="ot-top">
-    <a href="/">‹ learnwithmera.app</a>
-    <span class="tag-test">Test page · not linked from the site</span>
-  </div>
+<body class="co">
+<main class="co-in">
+  <nav class="co-nav">
+    <a href="/" class="co-back"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>Learn with Mera</a>
+    <span class="co-test">Test</span>
+  </nav>
 
-  <div class="ot-grid">
-    <section class="card" id="formCard">
-      <form id="f" novalidate>
-        <h1>Get your Repack.</h1>
-        <p class="lead">Pick one, pay by DuitNow QR, upload your receipt. Access arrives by email within 24 hours.</p>
+  <form id="f" novalidate>
+    <h1 class="co-title">Checkout</h1>
 
-        <p class="step"><i>1</i> Choose</p>
-        <div class="prods" id="prods">
-          <label class="prod" data-combo><input type="radio" name="product" value="bundle" data-price="35"><img src="media/covers/excel-ebook-450.webp" alt=""><span class="pn"><b>Both Repacks</b><small>Excel + Power BI · until 4 Jan</small></span><span class="pp">RM35</span><span class="deal">Save RM5</span></label>
-          <label class="prod"><input type="radio" name="product" value="excel-repack" data-price="20" checked><img src="media/covers/excel-ebook-450.webp" alt=""><span class="pn"><b>Excel Repack</b><small>Recording, ebooks, practice workbook</small></span><span class="pp">RM20</span></label>
-          <label class="prod"><input type="radio" name="product" value="pbi-repack" data-price="20"><img src="media/covers/powerbi-guidebook-450.webp" alt=""><span class="pn"><b>Power BI Repack</b><small>Recording, ebooks, practice files</small></span><span class="pp">RM20</span></label>
-        </div>
-
-        <p class="step"><i>2</i> Your details</p>
-        <div class="fld"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="80"><span class="err" id="e-name"></span></div>
-        <div class="fld"><label for="email">Email (access is sent here)</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><span class="err" id="e-email"></span></div>
-        <div class="fld"><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012 345 6789" required maxlength="30"><span class="err" id="e-phone"></span></div>
-        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-
-        <p class="step"><i>3</i> Pay</p>
-        <div class="pay">
-          <img src="media/pay/duitnow-qr.webp" alt="DuitNow QR for Nurul Amera binti Muhamad Nazmi" width="540" height="593">
-          <div>
-            <div class="amt" id="amt">RM20</div>
-            <p>Scan with any banking or e‑wallet app, then screenshot the receipt.</p>
-            <p class="bank">RHB Bank · Nurul Amera binti Muhamad Nazmi</p>
-          </div>
-        </div>
-
-        <p class="step"><i>4</i> Upload receipt</p>
-        <label class="drop" id="drop" for="rcpt">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-          <b>Tap to upload</b><small>Screenshot or PDF, up to 8 MB</small>
-        </label>
-        <input id="rcpt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
-        <div class="file" id="file"><span class="pdf" id="fPdf" hidden>PDF</span><img id="fImg" alt="" hidden><span id="fName"></span><button type="button" id="fX">Change</button></div>
-        <span class="err" id="e-rcpt"></span>
-
-        <label class="agree"><input type="checkbox" id="agree"> <span>I agree that my details and receipt are used only to process this order.</span></label>
-        <span class="err" id="e-agree"></span>
-
-        <button class="pill lg send" id="send" type="submit">Submit order</button>
-        <div class="bar"><i id="barI"></i></div>
-        <p class="err" id="e-send" role="alert"></p>
-        <p class="note" id="mode"></p>
-      </form>
-
-      <div class="done" id="done" role="status">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#107C41"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h2>Order received.</h2>
-        <p>We'll check your payment and email your access within 24 hours.<br>Check your spam folder too.</p>
-        <span class="ref" id="ref"></span>
-        <p class="again"><button class="more" type="button" id="again">Submit another test ›</button></p>
+    <div class="pass" id="pass" aria-live="polite">
+      <span class="pbg pbg-xl" aria-hidden="true"></span><span class="pbg pbg-pbi" aria-hidden="true"></span><span class="pbg pbg-both" aria-hidden="true"></span>
+      <div class="pass-top">
+        <span class="pass-brand">Learn with <i>Mera</i></span>
+        <span class="pass-kind">Repack</span>
       </div>
-    </section>
-
-    <aside class="card side">
-      <h2>Connect to your Google Drive</h2>
-      <ol>
-        <li>Open <b>script.google.com</b> with your personal Gmail and press <b>New project</b>.</li>
-        <li>Delete what's there, paste the code below, press <b>Save</b>.</li>
-        <li>Pick <b>setup</b> in the function menu, press <b>Run</b>, and allow access. Google will warn "app isn't verified": that's normal for your own script. Tap <b>Advanced › Go to project</b>.</li>
-        <li><b>Deploy › New deployment</b> › type <b>Web app</b>. Execute as <b>Me</b>, who has access <b>Anyone</b>. Press Deploy.</li>
-        <li>Copy the <b>Web app URL</b> (ends in /exec) and paste it below.</li>
-      </ol>
-      <div class="code"><pre id="code">Loading…</pre><button type="button" id="copy">Copy code</button></div>
-      <div class="conn">
-        <label for="api" class="conn-l">Web app URL</label>
-        <div class="row"><input id="api" placeholder="https://script.google.com/macros/s/…/exec"><button type="button" id="saveApi">Save</button></div>
-        <span class="status" id="st">Demo mode: nothing is sent yet</span>
-        <p class="note">The URL is kept only in this browser for testing. Once it works, I'll build it into the site.</p>
+      <div class="pass-vids" aria-hidden="true">
+        <div class="pv-stack">
+          <span class="pv pv-b"><img src="media/rec/pbi-1.webp" alt=""><i class="pv-play"></i><em>3:11:07</em></span>
+          <span class="pv pv-a"><img src="media/rec/xl-1.webp" alt=""><i class="pv-play"></i><em>3:21:08</em></span>
+        </div>
+        <span class="pv-plus">+</span>
       </div>
-    </aside>
-  </div>
+      <div class="pass-covers" id="passCovers" aria-hidden="true">
+        <img class="pc-b" src="media/covers/powerbi-guidebook-450.webp" alt="">
+        <img class="pc-a" src="media/covers/excel-ebook-450.webp" alt="">
+      </div>
+      <div class="pass-bot">
+        <div><small>Item</small><b id="passName">Excel Repack</b></div>
+        <div class="r"><small>Total</small><b id="passPrice">RM20</b></div>
+      </div>
+      <span class="pass-sheen" aria-hidden="true"></span>
+    </div>
+    <p class="co-lede">Pay by DuitNow QR and attach your receipt. Your access arrives by email within 24 hours.</p>
+
+    <h2 class="cap">Choose</h2>
+    <div class="grp" role="radiogroup" aria-label="Choose a Repack">
+      <label class="row opt" data-combo>
+        <input type="radio" name="product" value="bundle" data-price="35" data-name="Both Repacks" data-covers="both">
+        <span class="txt"><b>Both Repacks</b><small>Excel and Power BI · <em>save RM5 until 4 Jan</em></small></span>
+        <span class="amt">RM35</span><svg class="chk" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+      </label>
+      <label class="row opt">
+        <input type="radio" name="product" value="excel-repack" data-price="20" data-name="Excel Repack" data-covers="xl" checked>
+        <span class="txt"><b>Excel Repack</b><small>Recording, ebooks, practice workbook</small></span>
+        <span class="amt">RM20</span><svg class="chk" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+      </label>
+      <label class="row opt">
+        <input type="radio" name="product" value="pbi-repack" data-price="20" data-name="Power BI Repack" data-covers="pbi">
+        <span class="txt"><b>Power BI Repack</b><small>Recording, ebooks, practice files</small></span>
+        <span class="amt">RM20</span><svg class="chk" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg>
+      </label>
+    </div>
+
+    <h2 class="cap">Your details</h2>
+    <div class="grp">
+      <div class="row fld"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="80"><span class="err" id="e-name"></span></div>
+      <div class="row fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required maxlength="120"><span class="err" id="e-email"></span></div>
+      <div class="row fld"><label for="phone">WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012 345 6789" required maxlength="30"><span class="err" id="e-phone"></span></div>
+    </div>
+    <p class="hint">Your access is sent to this email.</p>
+    <div class="hp" aria-hidden="true" inert><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <h2 class="cap">Pay</h2>
+    <div class="grp pay">
+      <div class="qr"><img src="media/pay/duitnow-qr.webp" alt="DuitNow QR for Nurul Amera binti Muhamad Nazmi" width="540" height="593"></div>
+      <p class="pay-amt" id="amt">RM20</p>
+      <p class="pay-to">Nurul Amera binti Muhamad Nazmi · RHB Bank</p>
+      <p class="pay-how">Scan with your banking or e‑wallet app, then screenshot the receipt.</p>
+    </div>
+
+    <h2 class="cap">Receipt</h2>
+    <div class="grp rcs" id="drop">
+      <div class="rc-grid" id="thumbs"></div>
+      <label class="rc-add" id="addBtn" for="rcpt">
+        <span class="rc-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="txt"><b id="addLabel">Attach receipt</b><small>Up to 3 files · screenshot or PDF · 8 MB each</small></span>
+      </label>
+    </div>
+    <input id="rcpt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden>
+    <p class="err hint" id="e-rcpt"></p>
+
+    <div class="grp tog">
+      <label class="row sw" for="agree">
+        <span class="txt"><b>Use my details only for this order</b><small>Your receipt stays private and is used only to confirm payment.</small></span>
+        <input type="checkbox" id="agree" role="switch"><span class="knob" aria-hidden="true"></span>
+      </label>
+    </div>
+    <p class="err hint" id="e-agree"></p>
+    <p class="hint" id="mode"></p>
+
+    <div class="sum">
+      <div class="sum-in">
+        <div class="sum-t"><small id="sumName">Excel Repack</small><b id="sumPrice">RM20</b></div>
+        <button class="sum-btn" id="send" type="submit">Submit order</button>
+      </div>
+      <div class="prog"><i id="barI"></i></div>
+      <p class="err sum-err" id="e-send" role="alert"></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" role="status" aria-live="polite">
+    <svg class="tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33"/><path d="m22 37 10 10 19-21"/></svg>
+    <h2>Order received</h2>
+    <p>We'll confirm your payment and email your access within 24 hours. Check your spam folder too.</p>
+    <p class="ref" id="ref"></p>
+    <button class="again" type="button" id="again">Submit another test</button>
+  </section>
+
+  <details class="setup">
+    <summary>Connect Google Drive<small>Setup for testing · only for Amera</small></summary>
+    <ol>
+      <li>Open <b>script.google.com</b> with your personal Gmail and press <b>New project</b>.</li>
+      <li>Delete what's there, paste the code below and press <b>Save</b>.</li>
+      <li>Choose <b>setup</b> in the function menu, press <b>Run</b> and allow access. Google warns that the app isn't verified, which is normal for your own script: tap <b>Advanced</b>, then <b>Go to project</b>.</li>
+      <li><b>Deploy › New deployment ›</b> type <b>Web app</b>. Execute as <b>Me</b>, who has access <b>Anyone</b>. Press Deploy.</li>
+      <li>Copy the <b>Web app URL</b> (it ends in /exec) and paste it here.</li>
+    </ol>
+    <div class="code"><pre id="code">Loading…</pre><button type="button" id="copy">Copy</button></div>
+    <div class="grp">
+      <div class="row fld"><label for="api">URL</label><input id="api" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/…/exec"></div>
+    </div>
+    <div class="setup-act"><span class="st" id="st">Demo mode</span><button type="button" id="saveApi">Save</button></div>
+    <p class="hint">Kept only in this browser while testing.</p>
+  </details>
 </main>
-
 </body>
 </html>
