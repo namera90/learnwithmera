@@ -1081,3 +1081,7 @@ a.xm-i:hover,a.xm-i:focus-visible{background:var(--xg);color:#fff;outline:0}
 .cls-card.sold .cls-date small{color:var(--ink3)}
 .t-class.is-sold .t-price{display:none}
 .xm{background:color-mix(in srgb,var(--tile) 97%,transparent)}
+
+/* FAQ: slightly larger type */
+.faq2 .acc-q{font-size:clamp(20px,2.2vw,26px)}
+.faq2 .acc-a p{font-size:18.5px;line-height:1.55}
