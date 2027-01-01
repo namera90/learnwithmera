@@ -995,3 +995,21 @@ a.t-repack:hover .tc-b{transform:rotate(-10deg) translate(-6px,-6px)}
 .combo .px-cur{color:rgba(245,245,247,.9)!important;-webkit-text-fill-color:rgba(245,245,247,.9)}
 .combo-t .serif{white-space:nowrap}
 @media (max-width:420px){.combo-t{font-size:30px}}
+
+/* bundle: brand green, sits above the two cards */
+.combo{margin:48px auto 0;color:#fff;background:radial-gradient(70% 140% at 100% 0%,rgba(242,200,17,.35),transparent 60%),radial-gradient(60% 120% at 0% 100%,rgba(0,0,0,.25),transparent 60%),linear-gradient(135deg,#0b4a2a 0%,#107C41 55%,#1f9d58 100%);box-shadow:0 30px 60px -30px rgba(16,124,65,.7)}
+.combo::before{background:linear-gradient(120deg,rgba(255,255,255,.35),rgba(255,255,255,.06) 45%,rgba(242,200,17,.8))}
+.combo + .rpk-grid{margin-top:24px}
+.combo-k{color:#FFE27A}
+.combo-t .serif{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#FFE27A}
+.combo-d{color:rgba(255,255,255,.82)}
+.combo-cdl{color:rgba(255,255,255,.7)}
+.combo-cd div{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.combo-cd small{color:rgba(255,255,255,.75)}
+.combo-was{color:rgba(255,255,255,.75)}
+.combo-was span{color:#FFE27A}
+.combo .px-s i,:root[data-mode=dark] .combo .px-s i{background-image:linear-gradient(100deg,#fff 0%,#FFF3C4 35%,#FFE27A 60%,#fff 100%)}
+.combo .pill.lg{background:linear-gradient(180deg,#FFE27A,#F2C811);color:#3d2a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -8px rgba(0,0,0,.35)}
+.combo-once{color:rgba(255,255,255,.7)}
+.is-dark .combo{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+@media (max-width:820px){.combo{margin-top:36px}.combo-r{border-top-color:rgba(255,255,255,.2)}}
